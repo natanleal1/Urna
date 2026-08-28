@@ -163,5 +163,5 @@ com.urnaeletronica
 - Priorizar: votação + apuração funcionais antes de inovações extras
 
 - Designs
-- 1. <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/40afe240-be76-415c-b981-2e2dc233f5c1" />
+- 1. <img width="1000" height="724" alt="image" src="https://github.com/user-attachments/assets/40afe240-be76-415c-b981-2e2dc233f5c1" />
 
