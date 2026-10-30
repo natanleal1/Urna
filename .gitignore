@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+out/
+bin/
+
+# Credenciais do Firebase (nunca versionar)
+src/main/resources/firebase-config.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
