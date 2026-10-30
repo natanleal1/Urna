@@ -9,11 +9,12 @@ Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
 
 | Papel | Responsabilidade |
 |---|---|
-| Davi - (Frontend/Swing) | Telas: BoasVindas, Votacao, Confirmacao, Conscientizacao, Resultados,  |
-| Edson-  (Model/Regras) | Classes de `model`, `VotacaoService`, `ApuracaoService`, padrões de projeto |
-| João Pedro - Integrador Firebase e Suporte | `FirebaseService`, modelagem Firestore, regras de segurança, listeners em tempo real |
+| Davi - Desenvolvedor (Frontend/Swing) | Telas: BoasVindas, Votacao, Confirmacao, Conscientizacao, Resultados |
+| Edson - Desenvolvedor (Model/Regras) | Classes de `model`, `VotacaoService`, `ApuracaoService`, padrões de projeto |
+| Bastos - Desenvolvedor (Firebase) | `FirebaseService`, modelagem Firestore, regras de segurança, listeners em tempo real |
 | Fiuza - QA | Testes JUnit, validação do fluxo completo ---- |
-| Natan - Suporte e Gestor | Cronograma, aplicação real do projeto de extensão, relatório de impacto social |
+| Natan - Tech Lead & Suporte técnico | Direção técnica, suporte à equipe, cronograma, aplicação real do projeto de extensão, relatório de impacto social |
+| Mateus - QA & Análise de Requisitos | Levantamento e análise de requisitos, testes JUnit, validação do fluxo completo |
 
 ## Arquitetura (MVC)
 
