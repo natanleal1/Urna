@@ -3,7 +3,7 @@
 Projeto de extensão da matéria de POO — simulação educativa de urna eletrônica (modelo TSE), em **Java Swing + Firebase**.
 
 ## Stack
-Java 17 · Swing · Firebase (Firestore) · Maven · JUnit 5
+Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
 
 ## Equipe
 
