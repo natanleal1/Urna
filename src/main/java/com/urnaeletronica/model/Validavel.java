@@ -1,12 +1,10 @@
 package com.urnaeletronica.model;
 
-/**
- * Interface Validavel
- *
- * Atributos nenhum (método validar())
- *
- * Objetivo: Garantir que o objeto sabe verificar se está em estado válido, retornando um
- * boolean. Implementada por Voto.
- */
+/*Reponsabilidade: estabelecer um contrato para objetos que precisam verificar sua própria validade.*/
 public interface Validavel {
+
+    boolean validar();
+    /*Uma interface define um contrato. Qualquer classe que implementar Validavel deverá fornecer uma implementação para
+    boolean validar(); no projeto, quem implementará essa interface será classe Voto.
+    */
 }
