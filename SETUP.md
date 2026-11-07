@@ -139,7 +139,7 @@ Urna/
     │   │   ├── model/      Classes de domínio
     │   │   ├── repository/ Conexão com o Firebase e onde os votos ficam
     │   │   ├── view/       Telas Swing (TelaBoasVindas, JanelaPrincipal...)
-    │   │   │   └── components/  Peças reaproveitáveis (Tema, CampoTitulo, DialogoSenha)
+    │   │   │   └── components/  Peças reaproveitáveis das telas (veja docs/COMPONENTES.md)
     │   │   └── service/    Regras de negócio e integração Firebase
     │   └── resources/      firebase-config.json (local, não versionado)
     └── test/java/com/urnaeletronica/   Testes JUnit 5

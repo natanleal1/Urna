@@ -22,6 +22,7 @@ Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
 | [SETUP.md](SETUP.md) | Como configurar o ambiente e executar o projeto |
 | [docs/FLUXO.md](docs/FLUXO.md) | Fluxo da urna: título → vota → finaliza → próximo eleitor → resultados |
 | [docs/PIPELINE.md](docs/PIPELINE.md) | Linha de entregas do projeto |
+| [docs/COMPONENTES.md](docs/COMPONENTES.md) | Componentes prontos para montar as telas |
 
 ## Fluxo resumido
 
@@ -213,7 +214,7 @@ com.urnaeletronica
 ├── DadosTeste.java  Candidatos fictícios
 ├── model/        Cargo, Candidato, Voto, SessaoEleitoral, Usuario/Eleitor/Mesario, TipoVoto
 ├── view/         Telas Swing (TelaBoasVindas, JanelaPrincipal...)
-│   └── components/  Peças reaproveitáveis (Tema, CampoTitulo, DialogoSenha)
+│   └── components/  Peças reaproveitáveis das telas (veja docs/COMPONENTES.md)
 ├── service/      Regras de negócio + integração Firebase
 ├── repository/   Conexão com o Firebase (FirebaseConfig) e onde os votos ficam (RepositorioVotos, RepositorioLocal)
 ```

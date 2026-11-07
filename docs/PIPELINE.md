@@ -119,6 +119,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 
 **Entregáveis**
 - [x] `TelaBoasVindas` (capta o título, escolha Offline/Online no canto e acesso "Responsável", com senha, para encerrar a votação), seguindo `docs/reference/1-inicial`. Já existem também, em `view/components`, `Tema` (cores, fontes, botão, campo e barra superior), `CampoTitulo` e `DialogoSenha`, que as outras telas reaproveitam
+- [x] Componentes prontos em `view/components` para as telas abaixo (teclado, caixas do número, painel do candidato, legenda, contagem, linha e bloco de resultado). Uso em [COMPONENTES.md](COMPONENTES.md)
 - [ ] `TelaVotacao` (teclado numérico, corrige, branco, confirma), reutilizada para vereador e prefeito
 - [ ] `TelaConscientizacao` (agradece por votar, mostra conteúdo educativo e volta ao início após 5 segundos)
 - [ ] `TelaResultados` (resultados finais por cargo, exibidos só depois de encerrar a votação)
