@@ -31,8 +31,8 @@ As etapas 1, 2 e 4 podem andar **em paralelo** depois do setup (a view pode usar
 |---|---|---|---|---|---|---|
 | 0 | Setup do projeto | Infra | _a definir_ | — | _a definir_ | 🟦 |
 | 1 | Model e regras | `model` | _a definir_ | 0 | _a definir_ | 🟦 |
-| 2 | Integração Firebase | `service` | _a definir_ | 0 | _a definir_ | ⬜ |
-| 3 | Services de negócio | `service` | _a definir_ | 1, 2 | _a definir_ | ⬜ |
+| 2 | Integração Firebase | `repository` e `service` | _a definir_ | 0 | _a definir_ | 🟦 |
+| 3 | Services de negócio | `service` | _a definir_ | 1, 2 | _a definir_ | 🟦 |
 | 4 | Telas Swing | `view` | _a definir_ | 0 | _a definir_ | ⬜ |
 | 5 | Integração do fluxo | Todas | _a definir_ | 3, 4 | _a definir_ | ⬜ |
 | 6 | QA e testes | Todas | _a definir_ | 5 | _a definir_ | ⬜ |
@@ -65,7 +65,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 
 **Entregáveis**
 - [x] `Usuario` (abstrata), `Eleitor` (com título eleitoral), `Mesario` — com `podeAcessarPainelApuracao()`
-- [x] `Cargo` (enum: `VEREADOR` com 5 dígitos, `PREFEITO` com 2 dígitos)
+- [x] `Cargo` (enum: `VEREADOR` com 3 dígitos, `PREFEITO` com 2 dígitos)
 - [x] `Candidato` (cargo, número, nome, partido)
 - [x] `TipoVoto` (enum: `VALIDO`, `BRANCO`, `NULO`)
 - [x] Interfaces `Persistivel` e `Validavel`
@@ -83,9 +83,11 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `FirebaseService` como singleton (`carregarCandidatos`, `jaVotou`, `salvarVotos`, `lerVotos`)
-- [ ] Modelagem das coleções do Firestore: `candidatos`, `votos` (cargo, tipo e número, sem título e sem horário) e `titulosQueVotaram` (coleção separada, título em hash)
-- [ ] Gravação dos dois votos e da marcação do título em um único lote (tudo ou nada)
+- [x] `FirebaseConfig` (pacote `repository`): conexão singleton com o Firestore, lendo `FIREBASE_PROJECT_ID` e `FIREBASE_CREDENTIALS_PATH` do `.env`
+- [ ] Projeto criado no Firebase Console com o Firestore ativado e a chave de conta de serviço salva localmente
+- [x] `FirebaseService` (`jaVotou`, `salvarVotos`, `lerVotos`)
+- [x] Coleções do Firestore: `votos` (cargo, tipo e número, sem título) e `titulosQueVotaram` (coleção separada, título em hash). Candidatos ficam no código por enquanto
+- [x] Gravação dos dois votos e da marcação do título em um único lote (tudo ou nada). Limitação de sigilo (hora de criação) descrita em [FLUXO.md](FLUXO.md)
 - [ ] Regras de segurança restritas — nunca `allow read, write: if true`
 - [ ] Documentação de como configurar o `firebase-config.json`
 
@@ -98,11 +100,13 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `VotacaoService.identificarEleitor(titulo)` — valida o formato, confere se a sessão está aberta e se o título ainda não votou
-- [ ] `VotacaoService.criarVoto` / `criarVotoBranco` — classificam em `VALIDO`, `BRANCO` ou `NULO`
-- [ ] `VotacaoService.finalizarVotacao(eleitor, votoVereador, votoPrefeito)` — registra na sessão e salva via `FirebaseService`
-- [ ] `ApuracaoService` — contagem por cargo: votos de cada candidato, brancos, nulos e total
-- [ ] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
+- [x] `VotacaoService.identificarEleitor(titulo)` — valida o formato, confere se a sessão está aberta e se o título ainda não votou
+- [x] `VotacaoService.criarVoto` — classifica em `VALIDO`, `BRANCO` (número vazio) ou `NULO`
+- [x] `VotacaoService.finalizarVotacao(eleitor, votoVereador, votoPrefeito)` — salva via `FirebaseService` e registra na sessão
+- [x] `ApuracaoService` — votos de cada candidato, brancos e nulos por cargo
+- [x] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
+- [x] CLI no `Main` para testar o fluxo e o Firebase (`./gradlew run`)
+- [ ] Testes JUnit dos services (etapa 6)
 
 **Pronto quando:** o fluxo `título → vereador → prefeito → finaliza` funciona sem interface gráfica.
 

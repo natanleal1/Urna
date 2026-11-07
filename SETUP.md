@@ -39,6 +39,8 @@ No **Windows**, use `gradlew.bat`. No **Linux/macOS**, use `./gradlew`.
 
 O primeiro comando baixa o Gradle 8.14 e as dependências, e pode levar alguns minutos. As execuções seguintes são rápidas.
 
+Por enquanto o `Main` é uma urna em **linha de comando (CLI)**: digite um título de 12 dígitos (use números fictícios), vote em vereador e prefeito, e digite `fim` para ver os resultados lidos do Firebase. Exige o Firebase configurado (seção 3).
+
 > **Linux/macOS:** se aparecer `Permission denied`, rode `chmod +x gradlew` uma vez.
 
 ## Comandos do dia a dia
@@ -73,14 +75,36 @@ A integração com o Firestore usa uma chave de conta de serviço. **Essa chave 
    src/main/resources/firebase-config.json
    ```
 
-5. Em *Firestore → Regras*, mantenha regras restritas. **Nunca** use `allow read, write: if true`.
+5. Copie o `.env.example` para `.env` na raiz do projeto:
 
-A chave deve ser repassada à equipe por um canal privado, nunca por commit, issue ou chat público.
+   ```bash
+   cp .env.example .env
+   ```
+
+   No Windows (PowerShell): `Copy-Item .env.example .env`
+
+6. Abra o `.env` e preencha:
+
+   ```
+   FIREBASE_PROJECT_ID=id-do-seu-projeto
+   FIREBASE_CREDENTIALS_PATH=src/main/resources/firebase-config.json
+   ```
+
+   O `FIREBASE_PROJECT_ID` está em *Configurações do projeto → Geral*.
+
+7. Em *Firestore → Regras*, mantenha regras restritas. **Nunca** use `allow read, write: if true`.
+
+A conexão é feita por `FirebaseConfig` (pacote `repository`), que lê o `.env`. O `.env` e a chave **não vão para o Git** e a chave não é empacotada no `.jar`. Ela deve ser repassada à equipe por um canal privado, nunca por commit, issue ou chat público.
+
+> **Atenção:** o Java usa a chave de **conta de serviço** (arquivo JSON). A configuração "web" do Firebase (`apiKey`, `appId`, etc., usada em JavaScript) **não** serve para este projeto.
+
+Ao rodar o `.jar` fora do Gradle, execute-o a partir da pasta onde está o `.env`.
 
 ## Estrutura do projeto
 
 ```
 Urna/
+├── .env.example            Modelo das variáveis de ambiente (copie para .env)
 ├── build.gradle            Configuração do build (Java 21, dependências, plugins)
 ├── settings.gradle         Nome do projeto
 ├── gradlew / gradlew.bat   Wrapper do Gradle
@@ -90,6 +114,7 @@ Urna/
     │   ├── java/com/urnaeletronica/
     │   │   ├── Main.java
     │   │   ├── model/      Classes de domínio
+    │   │   ├── repository/ Conexão com o Firebase (FirebaseConfig)
     │   │   ├── view/       Telas Swing
     │   │   └── service/    Regras de negócio e integração Firebase
     │   └── resources/      firebase-config.json (local, não versionado)
@@ -102,7 +127,7 @@ Urna/
 O JDK em uso não é o 21. Confira com `java -version` e com `echo $JAVA_HOME` (Linux/macOS) ou `echo %JAVA_HOME%` (Windows).
 
 **Acentos trocados no console do Windows** (ex.: `Eletr�nica`)
-É apenas a codificação do terminal, não um erro do programa. Para corrigir na sessão atual, rode `chcp 65001` antes do comando.
+É apenas a codificação do terminal, não um erro do programa. A CLI do `Main` já imprime sem acentos de propósito. Se aparecer em outra saída (como mensagens do Gradle), rode `chcp 65001` antes do comando.
 
 **`Permission denied` ao executar `./gradlew`**
 Rode `chmod +x gradlew`.
@@ -111,7 +136,7 @@ Rode `chmod +x gradlew`.
 Os testes devem ficar em `src/test/java/com/urnaeletronica/` e usar JUnit 5 (`org.junit.jupiter`).
 
 **Erro de credenciais do Firebase**
-Confirme que o arquivo `src/main/resources/firebase-config.json` existe, é a chave de conta de serviço (não a configuração web) e pertence ao projeto correto.
+Confirme que o `.env` existe na raiz, que o arquivo apontado em `FIREBASE_CREDENTIALS_PATH` existe, é a chave de conta de serviço (não a configuração web) e pertence ao projeto de `FIREBASE_PROJECT_ID`.
 
 **Build muito lento na primeira vez**
 Normal: o wrapper baixa o Gradle e as dependências para `~/.gradle`. Depois fica em cache.

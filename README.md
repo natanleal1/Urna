@@ -27,7 +27,7 @@ Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
 ## Fluxo resumido
 
 1. O eleitor digita o **título eleitoral**.
-2. Vota para **Vereador** (5 dígitos) e depois para **Prefeito** (2 dígitos).
+2. Vota para **Vereador** (3 dígitos) e depois para **Prefeito** (2 dígitos).
 3. Finaliza: agradece por votar.
 4. Após **5 segundos**, a urna volta ao início para o próximo eleitor.
 5. Ao final de tudo, a votação é encerrada e a urna **mostra os resultados**.
@@ -141,25 +141,30 @@ classDiagram
 
     class VotacaoService {
         +identificarEleitor(String) Eleitor
-        +criarVoto(Cargo, int) Voto
-        +criarVotoBranco(Cargo) Voto
+        +criarVoto(Cargo, String) Voto
+        +consultarCandidato(Cargo, int) Optional
         +finalizarVotacao(Eleitor, Voto, Voto)
     }
     VotacaoService --> SessaoEleitoral
     VotacaoService --> FirebaseService
 
     class ApuracaoService {
-        +apurarPorCandidato(SessaoEleitoral, Cargo) Map
-        +contarBrancos(SessaoEleitoral, Cargo) int
-        +contarNulos(SessaoEleitoral, Cargo) int
+        +apurarPorCandidato(List, Cargo) Map
+        +contar(List, Cargo, TipoVoto) long
     }
-    ApuracaoService --> SessaoEleitoral
+    ApuracaoService --> Voto
 
     class FirebaseService {
-        <<singleton>>
         +salvarVotos(Voto, Voto, String)
         +jaVotou(String) boolean
-        +lerVotos() List
+        +lerVotos(List) List
+    }
+    FirebaseService --> FirebaseConfig
+
+    class FirebaseConfig {
+        <<singleton>>
+        +getInstance() FirebaseConfig
+        +getFirestore() Firestore
     }
 ```
 
@@ -200,6 +205,7 @@ com.urnaeletronica
 ├── model/        Cargo, Candidato, Voto, SessaoEleitoral, Usuario/Eleitor/Mesario, TipoVoto
 ├── view/         Telas Swing
 ├── service/      Regras de negócio + integração Firebase
+├── repository/   Conexão com o Firebase (FirebaseConfig)
 ```
 
 
@@ -207,8 +213,11 @@ com.urnaeletronica
 
 1. Criar projeto no [Firebase Console](https://console.firebase.google.com/)
 2. Ativar Firestore
-3. Substituir `src/main/resources/firebase-config.json` pela chave de conta de serviço
-4. Restringir as regras do Firestore (nunca `allow read, write: if true`)
+3. Salvar a chave de conta de serviço em `src/main/resources/firebase-config.json`
+4. Copiar `.env.example` para `.env` e preencher `FIREBASE_PROJECT_ID` e `FIREBASE_CREDENTIALS_PATH`
+5. Restringir as regras do Firestore (nunca `allow read, write: if true`)
+
+A conexão é inicializada por `FirebaseConfig` (pacote `repository`). Passo a passo completo no [SETUP.md](SETUP.md).
 
 ## Considerações
 

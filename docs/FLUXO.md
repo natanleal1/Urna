@@ -4,13 +4,15 @@ Este documento descreve, passo a passo, o que acontece na urna. É a referência
 
 Resumo em uma linha: **capta o título → vota (vereador, prefeito) → finaliza → após 5 segundos, próximo eleitor → ao final de tudo, mostra os resultados da urna.**
 
+> **Teste por linha de comando:** antes das telas Swing, o mesmo fluxo roda em CLI pela classe `Main` (`./gradlew run`). Ela pede título, voto de vereador e de prefeito, grava no Firestore e, ao digitar `fim`, mostra os resultados lidos do banco. A espera de 5 segundos e a tela de agradecimento ficam para a versão Swing.
+
 ## Visão geral
 
 ```mermaid
 flowchart TD
     A([Tela inicial<br/>digita o título eleitoral]) --> B{Título válido<br/>e ainda não votou?}
     B -- não --> A
-    B -- sim --> C[Voto para VEREADOR<br/>5 dígitos]
+    B -- sim --> C[Voto para VEREADOR<br/>3 dígitos]
     C --> D[Voto para PREFEITO<br/>2 dígitos]
     D --> E[Finaliza:<br/>grava os dois votos]
     E --> F[Agradece por votar<br/>e finaliza]
@@ -29,7 +31,7 @@ flowchart TD
 - Título válido: segue para o voto de vereador.
 
 ### 2. Vota para Vereador
-- O eleitor digita o número do candidato (**5 dígitos**).
+- O eleitor digita o número do candidato (**3 dígitos**, sempre completos: `007`, e não `7`).
 - Ao completar o número, a tela mostra o **nome e o partido** do candidato. Se o número não existir, mostra que o voto será **nulo**.
 - Teclas:
   - **CORRIGE** apaga o que foi digitado e permite começar de novo.
@@ -118,14 +120,15 @@ sequenceDiagram
 
 - **O voto nunca pode ser ligado ao eleitor.** O voto guarda apenas o cargo, o tipo (válido, branco ou nulo) e o número escolhido. Não guarda título, nome nem horário.
 - O título é usado só para liberar a votação e impedir voto duplicado. Ele fica em uma **coleção separada** do Firestore, sem nenhuma referência aos votos, de preferência guardado como hash e não em texto puro.
-- Os votos e a marcação do título são gravados no mesmo lote (tudo ou nada), sem que um aponte para o outro.
+- Os votos e a marcação do título são gravados no mesmo lote (tudo ou nada), sem nenhum campo que ligue um ao outro.
+- **Limitação conhecida:** o Firestore registra sozinho a hora de criação de cada documento, e todos os documentos de um lote têm a mesma hora. Quem tiver acesso ao banco poderia ligar o título (em hash) aos votos daquele eleitor pela hora. Para a simulação educativa isso foi aceito; para eliminar, o título precisaria ser gravado em outra operação, perdendo o "tudo ou nada".
 - O título eleitoral é **dado pessoal**. Na aplicação real da extensão, usem **títulos fictícios** ou deixem claro ao público que a urna é uma simulação e que nada identificável é guardado.
 
 ## O que isso muda nas classes
 
 | Classe | Papel no fluxo |
 |---|---|
-| `Cargo` | Define VEREADOR (5 dígitos) e PREFEITO (2 dígitos), na ordem em que se vota |
+| `Cargo` | Define VEREADOR (3 dígitos) e PREFEITO (2 dígitos), na ordem em que se vota |
 | `Eleitor` | Guarda o título eleitoral e valida o formato |
 | `Candidato` | Tem cargo, número, nome e partido |
 | `Voto` | Tem cargo, tipo e número escolhido (sem dados do eleitor) |
