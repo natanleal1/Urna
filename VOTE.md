@@ -19,7 +19,7 @@ Lista de candidatos da urna e como votar. Os candidatos estão definidos em [Dad
 
 ## Como votar
 
-1. Escolha o modo: `1` Online (grava no Firebase) ou `2` Local (grava só na memória e some ao fechar).
+1. No canto inferior esquerdo, escolha o modo: **Online** (grava no Firebase) ou **Offline** (grava só na memória e some ao fechar).
 2. Digite o título eleitoral (12 números, use um título fictício).
 3. Vote para **Vereador** e confirme.
 4. Vote para **Prefeito** e confirme.
@@ -28,7 +28,7 @@ Lista de candidatos da urna e como votar. Os candidatos estão definidos em [Dad
 |---|---|
 | Número de um candidato da lista | Voto válido |
 | Número que não está na lista (ex.: `123` para vereador) | Voto nulo |
-| Apenas ENTER, sem número | Voto em branco |
+| Tecla BRANCO, sem número | Voto em branco |
 
 - Digite o número completo: `007`, e não `7`.
 - Cada título só pode votar uma vez.

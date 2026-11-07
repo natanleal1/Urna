@@ -105,7 +105,8 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 - [x] `VotacaoService.finalizarVotacao(eleitor, votoVereador, votoPrefeito)` — salva via `FirebaseService` e registra na sessão
 - [x] `ApuracaoService` — votos de cada candidato, brancos e nulos por cargo
 - [x] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
-- [x] CLI no `Main` para testar o fluxo (`./gradlew run`), com escolha entre modo online (Firebase) e local (lista na memória) por meio de `RepositorioVotos`
+- [x] Escolha entre modo online (Firebase) e offline (lista na memória) por meio de `RepositorioVotos`
+- [x] Roteiro de como a urna funcionava no terminal, comentado no `Main`, indicando qual tela e qual service cuida de cada passo
 - [ ] Testes JUnit dos services (etapa 6)
 
 **Pronto quando:** o fluxo `título → vereador → prefeito → finaliza` funciona sem interface gráfica.
@@ -117,7 +118,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [x] `TelaBoasVindas` (capta o título, escolha Offline/Online no canto e acesso "Responsável", com senha, para encerrar a votação), seguindo `docs/reference/1-inicial`. Já existem também `Tema` (cores, fontes, botão, campo e barra superior), `CampoTitulo` e `DialogoSenha`, que as outras telas reaproveitam
+- [x] `TelaBoasVindas` (capta o título, escolha Offline/Online no canto e acesso "Responsável", com senha, para encerrar a votação), seguindo `docs/reference/1-inicial`. Já existem também, em `view/components`, `Tema` (cores, fontes, botão, campo e barra superior), `CampoTitulo` e `DialogoSenha`, que as outras telas reaproveitam
 - [ ] `TelaVotacao` (teclado numérico, corrige, branco, confirma), reutilizada para vereador e prefeito
 - [ ] `TelaConscientizacao` (agradece por votar, mostra conteúdo educativo e volta ao início após 5 segundos)
 - [ ] `TelaResultados` (resultados finais por cargo, exibidos só depois de encerrar a votação)

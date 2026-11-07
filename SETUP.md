@@ -44,15 +44,7 @@ O comando abre a **janela da urna** (Swing). Por enquanto só a tela inicial exi
 - No canto inferior esquerdo, escolha o modo: **Offline** (votos na memória, somem ao fechar) ou **Online** (grava no Firebase, exige a seção 3). O padrão é Offline, e o modo só pode ser trocado antes do primeiro voto.
 - No canto inferior direito, o link **Responsável** pede a senha para encerrar a votação. A senha é a `SENHA_RESPONSAVEL` do `.env` (veja o `.env.example`). Sem ela definida, o diálogo avisa e não encerra.
 
-As telas de votação e de resultados ainda serão criadas. Enquanto isso, o fluxo completo pode ser testado pelo terminal (**CLI**):
-
-```bash
-./gradlew run --args="--cli"
-```
-
-Na CLI, escolha o modo (`1` Online ou `2` Local), digite um título, vote em vereador e prefeito, e digite `fim` para ver os resultados.
-
-O `gradle.properties` do projeto já deixa o console do Gradle simples, para a barra de progresso (`EXECUTING`) não aparecer por cima da digitação.
+As telas de votação e de resultados ainda serão criadas. O roteiro de como a urna funcionava no terminal, antes do Swing, está comentado no [Main.java](src/main/java/com/urnaeletronica/Main.java) e serve de guia para elas.
 
 > **Linux/macOS:** se aparecer `Permission denied`, rode `chmod +x gradlew` uma vez.
 
@@ -73,7 +65,7 @@ O jar gerado fica em `build/libs/urna-1.0.0-all.jar` e roda com:
 java -jar build/libs/urna-1.0.0-all.jar
 ```
 
-Use `java -jar build/libs/urna-1.0.0-all.jar --cli` para a versão de terminal. Rodando o jar fora do Gradle, execute-o na pasta onde estão o `.env` e a chave do Firebase.
+Rodando o jar fora do Gradle, execute-o na pasta onde estão o `.env` e a chave do Firebase.
 
 ## Gerar uma release no GitHub
 
@@ -142,12 +134,12 @@ Urna/
 └── src/
     ├── main/
     │   ├── java/com/urnaeletronica/
-    │   │   ├── Main.java   Abre a janela (ou a CLI, com --cli)
-    │   │   ├── Cli.java    Urna em linha de comando
+    │   │   ├── Main.java   Abre a janela (traz comentado o roteiro de como era no terminal)
     │   │   ├── DadosTeste.java  Candidatos fictícios
     │   │   ├── model/      Classes de domínio
     │   │   ├── repository/ Conexão com o Firebase e onde os votos ficam
-    │   │   ├── view/       Telas Swing (Tema, TelaBoasVindas, JanelaPrincipal...)
+    │   │   ├── view/       Telas Swing (TelaBoasVindas, JanelaPrincipal...)
+    │   │   │   └── components/  Peças reaproveitáveis (Tema, CampoTitulo, DialogoSenha)
     │   │   └── service/    Regras de negócio e integração Firebase
     │   └── resources/      firebase-config.json (local, não versionado)
     └── test/java/com/urnaeletronica/   Testes JUnit 5
@@ -159,7 +151,7 @@ Urna/
 O JDK em uso não é o 21. Confira com `java -version` e com `echo $JAVA_HOME` (Linux/macOS) ou `echo %JAVA_HOME%` (Windows).
 
 **Acentos trocados no console do Windows** (ex.: `Eletr�nica`)
-É apenas a codificação do terminal, não um erro do programa. A CLI já imprime sem acentos de propósito. Se aparecer em outra saída (como mensagens do Gradle), rode `chcp 65001` antes do comando.
+É apenas a codificação do terminal, não um erro do programa. Se aparecer nas mensagens do Gradle, rode `chcp 65001` antes do comando.
 
 **`Permission denied` ao executar `./gradlew`**
 Rode `chmod +x gradlew`.

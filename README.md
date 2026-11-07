@@ -209,11 +209,11 @@ O fluxo completo, com regras e estados, está em [docs/FLUXO.md](docs/FLUXO.md).
 
 ```
 com.urnaeletronica
-├── Main.java     Abre a janela Swing (ou a CLI, com --cli)
-├── Cli.java      Urna em linha de comando, para testes
+├── Main.java     Abre a janela Swing (traz comentado o roteiro de como era no terminal)
 ├── DadosTeste.java  Candidatos fictícios
 ├── model/        Cargo, Candidato, Voto, SessaoEleitoral, Usuario/Eleitor/Mesario, TipoVoto
-├── view/         Telas Swing (Tema, TelaBoasVindas, JanelaPrincipal...)
+├── view/         Telas Swing (TelaBoasVindas, JanelaPrincipal...)
+│   └── components/  Peças reaproveitáveis (Tema, CampoTitulo, DialogoSenha)
 ├── service/      Regras de negócio + integração Firebase
 ├── repository/   Conexão com o Firebase (FirebaseConfig) e onde os votos ficam (RepositorioVotos, RepositorioLocal)
 ```
