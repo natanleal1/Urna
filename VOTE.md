@@ -1,6 +1,6 @@
 # Candidatos
 
-Lista de candidatos da urna e como votar. Os candidatos estão definidos no [Main.java](src/main/java/com/urnaeletronica/Main.java).
+Lista de candidatos da urna e como votar. Os candidatos estão definidos em [DadosTeste.java](src/main/java/com/urnaeletronica/DadosTeste.java).
 
 ## Prefeito (2 dígitos)
 

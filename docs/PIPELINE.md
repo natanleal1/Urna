@@ -117,7 +117,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `TelaBoasVindas` (capta o título e tem o acesso discreto, com senha, para encerrar a votação)
+- [x] `TelaBoasVindas` (capta o título, escolha Offline/Online no canto e acesso "Responsável", com senha, para encerrar a votação), seguindo `docs/reference/1-inicial`. Já existem também `Tema` (cores, fontes, botão, campo e barra superior), `CampoTitulo` e `DialogoSenha`, que as outras telas reaproveitam
 - [ ] `TelaVotacao` (teclado numérico, corrige, branco, confirma), reutilizada para vereador e prefeito
 - [ ] `TelaConscientizacao` (agradece por votar, mostra conteúdo educativo e volta ao início após 5 segundos)
 - [ ] `TelaResultados` (resultados finais por cargo, exibidos só depois de encerrar a votação)
@@ -161,6 +161,8 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
+- [ ] Contato com as escolas para combinar a aplicação (Edson)
+- [ ] Slides de apresentação do projeto para as escolas (Edson)
 - [ ] Aplicação real do projeto com o público-alvo da extensão
 - [ ] Registro da aplicação (fotos, lista de participantes, feedback)
 - [ ] Relatório de impacto social
@@ -188,6 +190,8 @@ Só começa depois da etapa 6 concluída. Ideias a avaliar:
 - [ ] README atualizado (diagramas, instruções de execução, Firebase)
 - [ ] Código final na `main`, sem credenciais
 - [ ] Relatório de impacto anexado
+- [x] Workflow `.github/workflows/release.yml` que gera a release no GitHub ao enviar uma tag `vX.Y.Z` (ver SETUP.md)
+- [ ] Primeira release publicada (tag `v1.0.0`)
 - [ ] Apresentação / demonstração ao professor
 
 **Pronto quando:** outra pessoa consegue clonar, configurar o Firebase e executar seguindo só o README.
@@ -198,5 +202,5 @@ Só começa depois da etapa 6 concluída. Ideias a avaliar:
 
 - O sigilo do voto vale para o modelo, o Firestore e os testes (etapas 1, 2 e 6): o título fica em coleção separada e o voto não tem título nem horário.
 - O título eleitoral é dado pessoal: na aplicação real (etapa 7), usar títulos fictícios.
-- A senha do acesso de encerramento não deve ficar escrita no código final; definam onde ela fica antes da etapa 5.
+- A senha do acesso de encerramento fica no `.env` (`SENHA_RESPONSAVEL`), nunca no código. Quem rodar a urna precisa defini-la.
 - A chave do Firebase nunca entra no Git.

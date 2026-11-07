@@ -10,11 +10,10 @@ Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
 | Papel | Responsabilidade |
 |---|---|
 | Davi - Desenvolvedor (Frontend/Swing) | Telas: BoasVindas, Votacao, Conscientizacao, Resultados |
-| Edson - Desenvolvedor (Model/Regras) | Classes de `model`, `VotacaoService`, `ApuracaoService`, padrões de projeto |
-| Bastos - Desenvolvedor (Firebase) | `FirebaseService`, modelagem Firestore, regras de segurança, listeners em tempo real |
-| Fiuza - QA | Testes JUnit, validação do fluxo completo ---- |
+| Edson - Desenvolvedor (Model/Regras) | Classes de `model`, `VotacaoService`, `ApuracaoService`, padrões de projeto. Contato com as escolas e slides de apresentação |
+| Guilherme Bastos - Desenvolvedor Web | Documentação do sistema em HTML5 |
 | Natan - Tech Lead & Suporte técnico | Direção técnica, suporte à equipe, cronograma, aplicação real do projeto de extensão, relatório de impacto social |
-| Mateus - QA & Análise de Requisitos | Levantamento e análise de requisitos, testes JUnit, validação do fluxo completo |
+| Mateus - QA & Análise de Requisitos | Levantamento e análise de requisitos, testes JUnit, validação do fluxo completo. Contato com as escolas e slides de apresentação |
 
 ## Documentação
 
@@ -210,9 +209,11 @@ O fluxo completo, com regras e estados, está em [docs/FLUXO.md](docs/FLUXO.md).
 
 ```
 com.urnaeletronica
-├── Main.java
+├── Main.java     Abre a janela Swing (ou a CLI, com --cli)
+├── Cli.java      Urna em linha de comando, para testes
+├── DadosTeste.java  Candidatos fictícios
 ├── model/        Cargo, Candidato, Voto, SessaoEleitoral, Usuario/Eleitor/Mesario, TipoVoto
-├── view/         Telas Swing
+├── view/         Telas Swing (Tema, TelaBoasVindas, JanelaPrincipal...)
 ├── service/      Regras de negócio + integração Firebase
 ├── repository/   Conexão com o Firebase (FirebaseConfig) e onde os votos ficam (RepositorioVotos, RepositorioLocal)
 ```

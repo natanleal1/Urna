@@ -39,11 +39,18 @@ No **Windows**, use `gradlew.bat`. No **Linux/macOS**, use `./gradlew`.
 
 O primeiro comando baixa o Gradle 8.14 e as dependências, e pode levar alguns minutos. As execuções seguintes são rápidas.
 
-Por enquanto o `Main` é uma urna em **linha de comando (CLI)**. Ao abrir, escolha o modo:
-- `1` Online: grava no Firebase (exige o Firebase configurado, seção 3).
-- `2` Local: grava em uma lista na memória, sem Firebase. Os votos somem ao fechar.
+O comando abre a **janela da urna** (Swing). Por enquanto só a tela inicial existe, conforme `docs/reference/1-inicial`:
+- Digite o título eleitoral (12 números, use um título fictício) e clique em **INICIAR VOTAÇÃO**.
+- No canto inferior esquerdo, escolha o modo: **Offline** (votos na memória, somem ao fechar) ou **Online** (grava no Firebase, exige a seção 3). O padrão é Offline, e o modo só pode ser trocado antes do primeiro voto.
+- No canto inferior direito, o link **Responsável** pede a senha para encerrar a votação. A senha é a `SENHA_RESPONSAVEL` do `.env` (veja o `.env.example`). Sem ela definida, o diálogo avisa e não encerra.
 
-Depois digite um título de 12 dígitos (use números fictícios), vote em vereador e prefeito, e digite `fim` para ver os resultados.
+As telas de votação e de resultados ainda serão criadas. Enquanto isso, o fluxo completo pode ser testado pelo terminal (**CLI**):
+
+```bash
+./gradlew run --args="--cli"
+```
+
+Na CLI, escolha o modo (`1` Online ou `2` Local), digite um título, vote em vereador e prefeito, e digite `fim` para ver os resultados.
 
 O `gradle.properties` do projeto já deixa o console do Gradle simples, para a barra de progresso (`EXECUTING`) não aparecer por cima da digitação.
 
@@ -65,6 +72,22 @@ O jar gerado fica em `build/libs/urna-1.0.0-all.jar` e roda com:
 ```bash
 java -jar build/libs/urna-1.0.0-all.jar
 ```
+
+Use `java -jar build/libs/urna-1.0.0-all.jar --cli` para a versão de terminal. Rodando o jar fora do Gradle, execute-o na pasta onde estão o `.env` e a chave do Firebase.
+
+## Gerar uma release no GitHub
+
+O workflow [.github/workflows/release.yml](.github/workflows/release.yml) cria a release sozinho quando uma **tag de versão** é enviada. Ele compila com Java 21, gera o jar e publica na aba *Releases* o `urna-X.Y.Z-all.jar` e o `.env.example`, com as notas geradas automaticamente.
+
+```bash
+git tag v1.0.0
+```
+
+```bash
+git push origin v1.0.0
+```
+
+A tag precisa começar com `v` (`v1.0.0`, `v1.1.0`...). O número depois do `v` vira a versão no nome do jar. Para refazer uma release, apague a release e a tag no GitHub e envie a tag de novo. Quem baixar o jar precisa do Java 21 e, para o modo Online, do `.env` e da chave do Firebase (repassada em canal privado) na mesma pasta do jar.
 
 O relatório HTML dos testes fica em `build/reports/tests/test/index.html`.
 
@@ -111,6 +134,7 @@ Ao rodar o `.jar` fora do Gradle, execute-o a partir da pasta onde está o `.env
 ```
 Urna/
 ├── .env.example            Modelo das variáveis de ambiente (copie para .env)
+├── .github/workflows/      Workflow que gera as releases no GitHub
 ├── build.gradle            Configuração do build (Java 21, dependências, plugins)
 ├── settings.gradle         Nome do projeto
 ├── gradlew / gradlew.bat   Wrapper do Gradle
@@ -118,10 +142,12 @@ Urna/
 └── src/
     ├── main/
     │   ├── java/com/urnaeletronica/
-    │   │   ├── Main.java
+    │   │   ├── Main.java   Abre a janela (ou a CLI, com --cli)
+    │   │   ├── Cli.java    Urna em linha de comando
+    │   │   ├── DadosTeste.java  Candidatos fictícios
     │   │   ├── model/      Classes de domínio
-    │   │   ├── repository/ Conexão com o Firebase (FirebaseConfig)
-    │   │   ├── view/       Telas Swing
+    │   │   ├── repository/ Conexão com o Firebase e onde os votos ficam
+    │   │   ├── view/       Telas Swing (Tema, TelaBoasVindas, JanelaPrincipal...)
     │   │   └── service/    Regras de negócio e integração Firebase
     │   └── resources/      firebase-config.json (local, não versionado)
     └── test/java/com/urnaeletronica/   Testes JUnit 5
@@ -133,7 +159,7 @@ Urna/
 O JDK em uso não é o 21. Confira com `java -version` e com `echo $JAVA_HOME` (Linux/macOS) ou `echo %JAVA_HOME%` (Windows).
 
 **Acentos trocados no console do Windows** (ex.: `Eletr�nica`)
-É apenas a codificação do terminal, não um erro do programa. A CLI do `Main` já imprime sem acentos de propósito. Se aparecer em outra saída (como mensagens do Gradle), rode `chcp 65001` antes do comando.
+É apenas a codificação do terminal, não um erro do programa. A CLI já imprime sem acentos de propósito. Se aparecer em outra saída (como mensagens do Gradle), rode `chcp 65001` antes do comando.
 
 **`Permission denied` ao executar `./gradlew`**
 Rode `chmod +x gradlew`.
