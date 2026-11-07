@@ -10,6 +10,7 @@ import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.text.JTextComponent;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -21,6 +22,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GraphicsEnvironment;
+import java.awt.LayoutManager;
 import java.awt.RenderingHints;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
@@ -62,6 +64,8 @@ public final class Tema {
     public static final Color LINK = new Color(0x5A6068);
     public static final Color SELO_TEXTO = new Color(0xDCE5F0);
     public static final Color SELO_BORDA = new Color(0x8FA3BF);
+    public static final Color CONFIRMA_DESAB = new Color(0xC8D3CA);
+    public static final Color CAIXA_NUMERO = new Color(0xF2F3F5);
 
     static {
         UIManager.put("Button.disabledText", BOTAO_DESAB_TEXTO);
@@ -99,10 +103,14 @@ public final class Tema {
 
     //Botão de cor chapada. Desabilitado, fica cinza
     public static JButton botao(String texto, Color fundo, Color letra, int tamanho) {
+        return botao(texto, fundo, letra, tamanho, BOTAO_DESAB_FUNDO);
+    }
+
+    public static JButton botao(String texto, Color fundo, Color letra, int tamanho, Color fundoDesabilitado) {
         JButton botao = new JButton(texto) {
             @Override
             public Color getBackground() {
-                return isEnabled() ? fundo : BOTAO_DESAB_FUNDO;
+                return isEnabled() ? fundo : fundoDesabilitado;
             }
         };
         botao.setFont(negrito(tamanho));
@@ -153,19 +161,42 @@ public final class Tema {
         ));
     }
 
-    //Barra azul do topo com o selo "Simulação educativa". Todas as telas usam
+    //Barra azul do topo só com o selo "Simulação educativa" (tela inicial)
     public static JPanel barraSuperior() {
+        return barraSuperior(null);
+    }
+
+    //Barra azul do topo com o título à esquerda (telas de votação e de resultados) e o selo à direita
+    public static JPanel barraSuperior(String titulo) {
         JLabel selo = rotulo("Simulação educativa", semi(14), SELO_TEXTO, JLabel.CENTER);
         selo.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createLineBorder(SELO_BORDA, 1),
             BorderFactory.createEmptyBorder(4, 12, 4, 12)
         ));
 
-        JPanel barra = new JPanel(new FlowLayout(FlowLayout.RIGHT, 24, 13));
+        JPanel direita = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 13));
+        direita.setOpaque(false);
+        direita.add(selo);
+
+        JPanel barra = new JPanel(new BorderLayout());
         barra.setBackground(TITULO);
         barra.setPreferredSize(new Dimension(0, 56));
-        barra.add(selo);
+        barra.setBorder(BorderFactory.createEmptyBorder(0, 24, 0, 24));
+        barra.add(direita, BorderLayout.EAST);
+
+        if (titulo != null) {
+            barra.add(rotulo(titulo, negrito(20), Color.WHITE, JLabel.LEFT), BorderLayout.WEST);
+        }
+
         return barra;
+    }
+
+    //Painel branco com borda de 2 px, usado como cartão nas telas
+    public static JPanel cartao(LayoutManager layout) {
+        JPanel cartao = new JPanel(layout);
+        cartao.setBackground(PAINEL);
+        cartao.setBorder(BorderFactory.createLineBorder(BORDA, 2));
+        return cartao;
     }
 
     //Círculo com uma letra: "!" para erro e "i" para informação
