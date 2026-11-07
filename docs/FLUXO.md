@@ -4,7 +4,7 @@ Este documento descreve, passo a passo, o que acontece na urna. É a referência
 
 Resumo em uma linha: **capta o título → vota (vereador, prefeito) → finaliza → após 5 segundos, próximo eleitor → ao final de tudo, mostra os resultados da urna.**
 
-> **Teste por linha de comando:** antes das telas Swing, o mesmo fluxo roda em CLI pela classe `Main` (`./gradlew run`). Ela pede título, voto de vereador e de prefeito, grava no Firestore e, ao digitar `fim`, mostra os resultados lidos do banco. A espera de 5 segundos e a tela de agradecimento ficam para a versão Swing.
+> **Teste por linha de comando:** antes das telas Swing, o mesmo fluxo roda em CLI pela classe `Main` (`./gradlew run`). Antes de começar, ela pergunta o modo: **online** (grava no Firestore) ou **local** (grava em uma lista na memória, que some ao fechar). Depois pede título, voto de vereador e de prefeito, grava no modo escolhido e, ao digitar `fim`, mostra os resultados lidos de onde os votos foram guardados. A espera de 5 segundos e a tela de agradecimento ficam para a versão Swing.
 
 ## Visão geral
 

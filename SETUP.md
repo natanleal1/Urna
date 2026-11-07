@@ -39,7 +39,13 @@ No **Windows**, use `gradlew.bat`. No **Linux/macOS**, use `./gradlew`.
 
 O primeiro comando baixa o Gradle 8.14 e as dependências, e pode levar alguns minutos. As execuções seguintes são rápidas.
 
-Por enquanto o `Main` é uma urna em **linha de comando (CLI)**: digite um título de 12 dígitos (use números fictícios), vote em vereador e prefeito, e digite `fim` para ver os resultados lidos do Firebase. Exige o Firebase configurado (seção 3).
+Por enquanto o `Main` é uma urna em **linha de comando (CLI)**. Ao abrir, escolha o modo:
+- `1` Online: grava no Firebase (exige o Firebase configurado, seção 3).
+- `2` Local: grava em uma lista na memória, sem Firebase. Os votos somem ao fechar.
+
+Depois digite um título de 12 dígitos (use números fictícios), vote em vereador e prefeito, e digite `fim` para ver os resultados.
+
+O `gradle.properties` do projeto já deixa o console do Gradle simples, para a barra de progresso (`EXECUTING`) não aparecer por cima da digitação.
 
 > **Linux/macOS:** se aparecer `Permission denied`, rode `chmod +x gradlew` uma vez.
 

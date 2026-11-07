@@ -105,7 +105,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 - [x] `VotacaoService.finalizarVotacao(eleitor, votoVereador, votoPrefeito)` — salva via `FirebaseService` e registra na sessão
 - [x] `ApuracaoService` — votos de cada candidato, brancos e nulos por cargo
 - [x] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
-- [x] CLI no `Main` para testar o fluxo e o Firebase (`./gradlew run`)
+- [x] CLI no `Main` para testar o fluxo (`./gradlew run`), com escolha entre modo online (Firebase) e local (lista na memória) por meio de `RepositorioVotos`
 - [ ] Testes JUnit dos services (etapa 6)
 
 **Pronto quando:** o fluxo `título → vereador → prefeito → finaliza` funciona sem interface gráfica.

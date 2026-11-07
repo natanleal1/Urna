@@ -146,7 +146,7 @@ classDiagram
         +finalizarVotacao(Eleitor, Voto, Voto)
     }
     VotacaoService --> SessaoEleitoral
-    VotacaoService --> FirebaseService
+    VotacaoService --> RepositorioVotos
 
     class ApuracaoService {
         +apurarPorCandidato(List, Cargo) Map
@@ -154,11 +154,20 @@ classDiagram
     }
     ApuracaoService --> Voto
 
-    class FirebaseService {
-        +salvarVotos(Voto, Voto, String)
+    class RepositorioVotos {
+        <<interface>>
         +jaVotou(String) boolean
+        +salvarVotos(Voto, Voto, String)
         +lerVotos(List) List
     }
+    class FirebaseService {
+        Modo online
+    }
+    class RepositorioLocal {
+        Modo local, em memoria
+    }
+    RepositorioVotos <|.. FirebaseService
+    RepositorioVotos <|.. RepositorioLocal
     FirebaseService --> FirebaseConfig
 
     class FirebaseConfig {
@@ -205,7 +214,7 @@ com.urnaeletronica
 ├── model/        Cargo, Candidato, Voto, SessaoEleitoral, Usuario/Eleitor/Mesario, TipoVoto
 ├── view/         Telas Swing
 ├── service/      Regras de negócio + integração Firebase
-├── repository/   Conexão com o Firebase (FirebaseConfig)
+├── repository/   Conexão com o Firebase (FirebaseConfig) e onde os votos ficam (RepositorioVotos, RepositorioLocal)
 ```
 
 

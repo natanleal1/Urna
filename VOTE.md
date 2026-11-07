@@ -19,9 +19,10 @@ Lista de candidatos da urna e como votar. Os candidatos estão definidos no [Mai
 
 ## Como votar
 
-1. Digite o título eleitoral (12 números, use um título fictício).
-2. Vote para **Vereador** e confirme.
-3. Vote para **Prefeito** e confirme.
+1. Escolha o modo: `1` Online (grava no Firebase) ou `2` Local (grava só na memória e some ao fechar).
+2. Digite o título eleitoral (12 números, use um título fictício).
+3. Vote para **Vereador** e confirme.
+4. Vote para **Prefeito** e confirme.
 
 | Situação | Resultado |
 |---|---|
