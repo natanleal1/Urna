@@ -1,7 +1,7 @@
 package com.urnaeletronica.view;
 
 /**
- * Classe TelaConscientizacao
+ * Ultima parte -> Classe TelaConscientizacao
  *
  * Atributos textoAgradecimento, textoConscientizacao, temporizador (5 segundos)
  *
