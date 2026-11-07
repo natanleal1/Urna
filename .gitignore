@@ -9,7 +9,8 @@ build/
 out/
 bin/
 
-# Credenciais do Firebase (nunca versionar)
+# Credenciais do Firebase e variáveis de ambiente (nunca versionar)
+.env
 src/main/resources/firebase-config.json
 
 # Sistema operacional
