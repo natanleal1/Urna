@@ -3,11 +3,11 @@ package com.urnaeletronica.view;
 /**
  * Classe TelaResultados
  *
- * Atributos tabelaResultados, apuracaoService, botaoAbrirSessao, botaoEncerrarSessao
+ * Atributos tabelaVereador, tabelaPrefeito, apuracaoService
  *
- * Objetivo: Painel de apuração restrito ao mesário. Mostra os votos por candidato, brancos e
- * nulos, atualizando em tempo real (a atualização da interface deve rodar com
- * SwingUtilities.invokeLater).
+ * Objetivo: Última tela do programa. Só aparece ao final de tudo, depois que a votação é
+ * encerrada pelo acesso discreto da TelaBoasVindas. Mostra, para VEREADOR e para PREFEITO, os
+ * votos de cada candidato, os brancos, os nulos e o total (dados do ApuracaoService).
  */
 public class TelaResultados {
 }

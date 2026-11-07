@@ -1,7 +1,10 @@
 package com.urnaeletronica.model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 public class SessaoEleitoral {
 
@@ -9,6 +12,10 @@ public class SessaoEleitoral {
     private boolean aberta;
     private final List<Candidato> candidatos;
     private final List<Voto> votos;
+
+    /*Títulos que já votaram. Fica separado da lista de votos de propósito: não existe nenhuma
+    ligação entre quem votou e em quem votou (sigilo).*/
+    private final Set<String> titulosQueVotaram;
 
     // Construtor
     public SessaoEleitoral(List<Candidato> candidatos) {
@@ -26,21 +33,34 @@ public class SessaoEleitoral {
             );
         }
 
-        // Verifica se existem números de candidatos repetidos
+        // Verifica se existem números repetidos dentro do mesmo cargo
         long quantidadeNumeros = candidatos.stream()
-            .map(Candidato::getNumero)
+            .map(c -> c.getCargo() + "-" + c.getNumero())
             .distinct()
             .count();
 
         if (quantidadeNumeros != candidatos.size()) {
             throw new IllegalArgumentException(
-                "Não podem existir candidatos com números repetidos."
+                "Não podem existir candidatos com números repetidos no mesmo cargo."
             );
+        }
+
+        // Todo cargo da votação precisa ter pelo menos um candidato
+        for (Cargo cargo : Cargo.values()) {
+            boolean temCandidato = candidatos.stream()
+                .anyMatch(c -> c.getCargo() == cargo);
+
+            if (!temCandidato) {
+                throw new IllegalArgumentException(
+                    "A sessão precisa possuir candidatos para o cargo " + cargo + "."
+                );
+            }
         }
 
         this.aberta = false;
         this.candidatos = new ArrayList<>(candidatos);
         this.votos = new ArrayList<>();
+        this.titulosQueVotaram = new HashSet<>();
     }
 
     // Abre a sessão eleitoral
@@ -67,8 +87,14 @@ public class SessaoEleitoral {
         aberta = false;
     }
 
-    // Registra um voto na sessão eleitoral
-    public void registrarVoto(Voto voto) {
+    // Verifica se o título já votou nesta sessão
+    public boolean jaVotou(String tituloEleitoral) {
+        return titulosQueVotaram.contains(tituloEleitoral);
+    }
+
+    /*Finaliza a votação de um eleitor: registra o voto de vereador e o de prefeito de uma vez só.
+    Ou entram os dois votos ou nenhum (se algo for inválido, nada é registrado).*/
+    public void registrarVotos(Eleitor eleitor, Voto votoVereador, Voto votoPrefeito) {
 
         // Verifica se a sessão está aberta
         if (!aberta) {
@@ -77,10 +103,44 @@ public class SessaoEleitoral {
             );
         }
 
+        // Verifica se o eleitor não é nulo
+        if (eleitor == null) {
+            throw new IllegalArgumentException(
+                "O eleitor não pode ser nulo."
+            );
+        }
+
+        // Cada título só pode votar uma vez
+        if (jaVotou(eleitor.getTituloEleitoral())) {
+            throw new IllegalStateException(
+                "Este título eleitoral já votou."
+            );
+        }
+
+        // Valida os dois votos antes de registrar qualquer um
+        validarVoto(votoVereador, Cargo.VEREADOR);
+        validarVoto(votoPrefeito, Cargo.PREFEITO);
+
+        // Registra os votos e marca o título como já utilizado
+        votos.add(votoVereador);
+        votos.add(votoPrefeito);
+        titulosQueVotaram.add(eleitor.getTituloEleitoral());
+    }
+
+    // Confere se o voto é do cargo esperado e se está coerente com os candidatos da eleição
+    private void validarVoto(Voto voto, Cargo cargoEsperado) {
+
         // Verifica se o voto não é nulo
         if (voto == null) {
             throw new IllegalArgumentException(
                 "O voto não pode ser nulo."
+            );
+        }
+
+        // Verifica se o voto é do cargo certo
+        if (voto.getCargo() != cargoEsperado) {
+            throw new IllegalArgumentException(
+                "O voto deveria ser para " + cargoEsperado + "."
             );
         }
 
@@ -91,11 +151,9 @@ public class SessaoEleitoral {
             );
         }
 
-        // Verifica se o candidato pertence à eleição
-        boolean candidatoExiste = candidatos.stream()
-            .anyMatch(c ->
-                c.getNumero() == voto.getNumeroCandidato()
-            );
+        // Verifica se o candidato pertence à eleição (voto em branco não tem candidato)
+        boolean candidatoExiste = voto.getNumeroCandidato() != null
+            && buscarCandidato(voto.getCargo(), voto.getNumeroCandidato()).isPresent();
 
         // Um voto válido precisa apontar para um candidato existente
         if (voto.getTipo() == TipoVoto.VALIDO && !candidatoExiste) {
@@ -110,9 +168,13 @@ public class SessaoEleitoral {
                 "O voto foi classificado como nulo incorretamente."
             );
         }
+    }
 
-        // Registra o voto
-        votos.add(voto);
+    // Procura um candidato pelo cargo e número (usado pela tela para mostrar nome e partido)
+    public Optional<Candidato> buscarCandidato(Cargo cargo, int numero) {
+        return candidatos.stream()
+            .filter(c -> c.getCargo() == cargo && c.getNumero() == numero)
+            .findFirst();
     }
 
     // Getters
@@ -124,7 +186,19 @@ public class SessaoEleitoral {
         return List.copyOf(candidatos);
     }
 
+    public List<Candidato> getCandidatos(Cargo cargo) {
+        return candidatos.stream()
+            .filter(c -> c.getCargo() == cargo)
+            .toList();
+    }
+
     public List<Voto> getVotos() {
         return List.copyOf(votos);
+    }
+
+    public List<Voto> getVotos(Cargo cargo) {
+        return votos.stream()
+            .filter(v -> v.getCargo() == cargo)
+            .toList();
     }
 }

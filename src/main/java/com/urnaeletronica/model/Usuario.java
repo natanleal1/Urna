@@ -39,3 +39,4 @@ public abstract class Usuario -> A palavra abstract significa que essa classe n�
 
 public abstract boolean podeAcessarPainelApuracao(); -> Esse método não possui implementação na classe pai.
 Cada classe filha será responsável por definir seu comportamento.
+*/

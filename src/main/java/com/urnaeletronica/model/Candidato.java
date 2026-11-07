@@ -3,19 +3,31 @@ package com.urnaeletronica.model;
 //Responsabilidade: Representar um candidato que poderá aparecer na urna.
 
 public class Candidato {
+    private final Cargo cargo;//cargo em disputa (vereador ou prefeito)
     private int numero;//número utilizado pelo eleitor para votar
     private String nome;//nome do candidato
     private String partido;//partido ao qual pertence
 
 
     //Construtor
-    public Candidato(int numero, String nome, String partido) {
+    public Candidato(Cargo cargo, int numero, String nome, String partido) {
+        if (cargo == null) {
+            throw new IllegalArgumentException(
+                "O cargo do candidato não pode ser nulo."
+            );
+        }
+
+        this.cargo = cargo;//o cargo precisa ser definido antes do número, pois o número depende dele
         setNumero(numero);
         setNome(nome);
         setPartido(partido);
     }
 
     //Getters - guardar os dados
+    public Cargo getCargo(){
+        return cargo;
+    }
+
     public int getNumero(){
         return numero;
     }
@@ -35,6 +47,14 @@ public class Candidato {
                 "O número do candidato deve ser positivo."
             );
         }
+
+        //Vereador tem 5 dígitos e prefeito tem 2
+        if (String.valueOf(numero).length() != cargo.getDigitos()) {
+            throw new IllegalArgumentException(
+                "O número de " + cargo + " deve ter " + cargo.getDigitos() + " dígitos."
+            );
+        }
+
         this.numero = numero;
     }
 
