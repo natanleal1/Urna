@@ -1,6 +1,6 @@
 # Pipeline de Entregas — Urna Eletrônica de Conscientização
 
-Linha de entregas do projeto, derivada da arquitetura e da equipe definidas no [README](README.md).
+Linha de entregas do projeto, derivada da arquitetura e da equipe definidas no [README](../README.md). O comportamento esperado da urna está descrito em [FLUXO.md](FLUXO.md).
 Cada etapa tem entregáveis, dependência e critério de pronto. Preencha **Responsável** e **Prazo** conforme a equipe for definida.
 
 > **Regra de prioridade:** votação + apuração funcionais (etapas 0 a 6) antes de qualquer inovação extra (etapa 8).
@@ -30,7 +30,7 @@ As etapas 1, 2 e 4 podem andar **em paralelo** depois do setup (a view pode usar
 | # | Etapa | Camada | Responsável | Depende de | Prazo | Status |
 |---|---|---|---|---|---|---|
 | 0 | Setup do projeto | Infra | _a definir_ | — | _a definir_ | 🟦 |
-| 1 | Model e regras | `model` | _a definir_ | 0 | _a definir_ | ⬜ |
+| 1 | Model e regras | `model` | _a definir_ | 0 | _a definir_ | 🟦 |
 | 2 | Integração Firebase | `service` | _a definir_ | 0 | _a definir_ | ⬜ |
 | 3 | Services de negócio | `service` | _a definir_ | 1, 2 | _a definir_ | ⬜ |
 | 4 | Telas Swing | `view` | _a definir_ | 0 | _a definir_ | ⬜ |
@@ -64,13 +64,15 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `Usuario` (abstrata), `Eleitor`, `Mesario` — com `podeAcessarPainelApuracao()`
-- [ ] `Candidato` (número, nome, partido)
-- [ ] `TipoVoto` (enum: `VALIDO`, `BRANCO`, `NULO`)
-- [ ] Interfaces `Persistivel` e `Validavel`
-- [ ] `Voto` implementando as duas interfaces
-- [ ] `SessaoEleitoral` (`abrir`, `encerrar`, `registrarVoto`)
+- [x] `Usuario` (abstrata), `Eleitor` (com título eleitoral), `Mesario` — com `podeAcessarPainelApuracao()`
+- [x] `Cargo` (enum: `VEREADOR` com 5 dígitos, `PREFEITO` com 2 dígitos)
+- [x] `Candidato` (cargo, número, nome, partido)
+- [x] `TipoVoto` (enum: `VALIDO`, `BRANCO`, `NULO`)
+- [x] Interfaces `Persistivel` e `Validavel`
+- [x] `Voto` (cargo, tipo, número) implementando as duas interfaces
+- [x] `SessaoEleitoral` (`abrir`, `encerrar`, `jaVotou`, `registrarVotos` com vereador e prefeito juntos)
 - [ ] Padrões de projeto aplicados e documentados
+- [ ] Testes JUnit do model (ver etapa 6)
 
 **Pronto quando:** as classes compilam, batem com o diagrama de classes do README e o `Voto` não guarda nenhum dado do eleitor (sigilo).
 
@@ -81,13 +83,13 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `FirebaseService` como singleton (`salvarVoto`, `escutarResultados`)
-- [ ] Modelagem das coleções do Firestore (candidatos, votos, sessão)
+- [ ] `FirebaseService` como singleton (`carregarCandidatos`, `jaVotou`, `salvarVotos`, `lerVotos`)
+- [ ] Modelagem das coleções do Firestore: `candidatos`, `votos` (cargo, tipo e número, sem título e sem horário) e `titulosQueVotaram` (coleção separada, título em hash)
+- [ ] Gravação dos dois votos e da marcação do título em um único lote (tudo ou nada)
 - [ ] Regras de segurança restritas — nunca `allow read, write: if true`
-- [ ] Listeners em tempo real para os resultados
 - [ ] Documentação de como configurar o `firebase-config.json`
 
-**Pronto quando:** um voto de teste é gravado no Firestore e o listener recebe a atualização.
+**Pronto quando:** os dois votos de um eleitor e a marcação do título são gravados juntos, e um título que já votou é reconhecido.
 
 ---
 
@@ -96,11 +98,13 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `VotacaoService.registrarVoto(numero)` — valida, classifica (`VALIDO`/`BRANCO`/`NULO`), registra na sessão e salva via `FirebaseService`
-- [ ] `ApuracaoService.apurarPorCandidato(SessaoEleitoral)` — contagem por candidato, brancos e nulos
-- [ ] Tratamento de erro (sessão fechada, falha de rede, número inválido)
+- [ ] `VotacaoService.identificarEleitor(titulo)` — valida o formato, confere se a sessão está aberta e se o título ainda não votou
+- [ ] `VotacaoService.criarVoto` / `criarVotoBranco` — classificam em `VALIDO`, `BRANCO` ou `NULO`
+- [ ] `VotacaoService.finalizarVotacao(eleitor, votoVereador, votoPrefeito)` — registra na sessão e salva via `FirebaseService`
+- [ ] `ApuracaoService` — contagem por cargo: votos de cada candidato, brancos, nulos e total
+- [ ] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
 
-**Pronto quando:** o fluxo `digita número → classifica → salva` funciona sem interface gráfica.
+**Pronto quando:** o fluxo `título → vereador → prefeito → finaliza` funciona sem interface gráfica.
 
 ---
 
@@ -109,11 +113,10 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] `TelaBoasVindas`
-- [ ] `TelaVotacao` (teclado numérico, corrige, branco, confirma)
-- [ ] `TelaConfirmacao`
-- [ ] `TelaConscientizacao` (conteúdo educativo exibido após o voto)
-- [ ] `TelaResultados` (painel de apuração, restrito ao `Mesario`)
+- [ ] `TelaBoasVindas` (capta o título e tem o acesso discreto, com senha, para encerrar a votação)
+- [ ] `TelaVotacao` (teclado numérico, corrige, branco, confirma), reutilizada para vereador e prefeito
+- [ ] `TelaConscientizacao` (agradece por votar, mostra conteúdo educativo e volta ao início após 5 segundos)
+- [ ] `TelaResultados` (resultados finais por cargo, exibidos só depois de encerrar a votação)
 - [ ] Navegação entre telas
 
 **Pronto quando:** é possível navegar por todas as telas com dados fictícios.
@@ -127,10 +130,10 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Entregáveis**
 - [ ] Views ligadas aos services (substituir dados fictícios)
 - [ ] `Main` iniciando a sessão e a primeira tela
-- [ ] Fluxo completo: boas-vindas → votação → confirmação → conscientização
-- [ ] Resultados atualizando em tempo real
+- [ ] Fluxo completo de [FLUXO.md](FLUXO.md): título → vereador → prefeito → finaliza → 5 segundos → próximo eleitor
+- [ ] Encerramento da votação pelo acesso discreto e exibição dos resultados
 
-**Pronto quando:** um voto feito na urna aparece na tela de resultados sem reiniciar o programa.
+**Pronto quando:** dois eleitores votam em sequência e, ao encerrar a votação, a tela de resultados mostra os votos de ambos, por cargo, sem reiniciar o programa.
 
 ---
 
@@ -139,8 +142,8 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] Testes JUnit do `model` (validação de voto, abrir/encerrar sessão)
-- [ ] Testes JUnit dos services (classificação e apuração)
+- [ ] Testes JUnit do `model` (validação de voto, abrir/encerrar sessão, número com dígitos errados, voto em branco, título repetido, votação atômica de vereador e prefeito)
+- [ ] Testes JUnit dos services (classificação e apuração por cargo)
 - [ ] Validação manual do fluxo completo, com roteiro de teste
 - [ ] Verificação do sigilo: nenhum voto referencia a identidade do eleitor
 - [ ] Lista de bugs encontrados e corrigidos
@@ -167,6 +170,8 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 Só começa depois da etapa 6 concluída. Ideias a avaliar:
+- [ ] Resultados atualizando em tempo real (listener do Firestore)
+- [ ] Foto do candidato na tela de votação
 - [ ] _a definir_
 
 ---
@@ -187,6 +192,7 @@ Só começa depois da etapa 6 concluída. Ideias a avaliar:
 
 ## Pontos de atenção
 
-- O diagrama de arquitetura do README chama a camada de `service`, mas a árvore de pacotes lista `controller`. Definam um nome só antes da etapa 0.
-- O sigilo do voto vale para o modelo, o Firestore e os testes (etapas 1, 2 e 6).
+- O sigilo do voto vale para o modelo, o Firestore e os testes (etapas 1, 2 e 6): o título fica em coleção separada e o voto não tem título nem horário.
+- O título eleitoral é dado pessoal: na aplicação real (etapa 7), usar títulos fictícios.
+- A senha do acesso de encerramento não deve ficar escrita no código final; definam onde ela fica antes da etapa 5.
 - A chave do Firebase nunca entra no Git.

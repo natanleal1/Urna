@@ -1,7 +1,7 @@
 # Setup do ambiente
 
 Guia para clonar, configurar e executar a Urna Eletrônica de Conscientização.
-Para a visão geral e a arquitetura, veja o [README](README.md); para o plano de entregas, veja o [PIPELINE](PIPELINE.md).
+Para a visão geral e a arquitetura, veja o [README](README.md); para o fluxo da urna, veja o [FLUXO](docs/FLUXO.md); para o plano de entregas, veja o [PIPELINE](docs/PIPELINE.md).
 
 ## Pré-requisitos
 
