@@ -6,6 +6,9 @@ import com.urnaeletronica.repository.RepositorioLocal;
 import com.urnaeletronica.repository.RepositorioVotos;
 import com.urnaeletronica.service.FirebaseService;
 import com.urnaeletronica.service.VotacaoService;
+import com.urnaeletronica.view.components.CampoTitulo;
+import com.urnaeletronica.view.components.DialogoSenha;
+import com.urnaeletronica.view.components.Tema;
 import io.github.cdimascio.dotenv.Dotenv;
 
 import javax.swing.BorderFactory;

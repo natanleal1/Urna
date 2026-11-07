@@ -5,7 +5,7 @@ import com.urnaeletronica.model.Cargo;
 
 import java.util.List;
 
-//Responsabilidade: candidatos fictícios de teste, usados pela janela e pela CLI (lista também em VOTE.md).
+//Responsabilidade: candidatos fictícios de teste, usados pela janela (lista também em VOTE.md).
 
 public final class DadosTeste {
 

@@ -1,4 +1,4 @@
-package com.urnaeletronica.view;
+package com.urnaeletronica.view.components;
 
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
