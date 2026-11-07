@@ -19,6 +19,8 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 //Responsabilidade: gravar e ler votos no Firestore (modo online). Implementa RepositorioVotos.
 
@@ -77,13 +79,15 @@ public class FirebaseService implements RepositorioVotos {
         return votos;
     }
 
-    //Espera o Firestore responder
+    //Espera o Firestore responder, com limite de tempo (sem internet a espera seria enorme)
     private static <T> T aguardar(ApiFuture<T> futuro) {
         try {
-            return futuro.get();
+            return futuro.get(20, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Operação com o Firebase interrompida.", e);
+        } catch (TimeoutException e) {
+            throw new IllegalStateException("O Firebase não respondeu a tempo.", e);
         } catch (ExecutionException e) {
             throw new IllegalStateException("Falha ao acessar o Firebase: " + e.getCause().getMessage(), e);
         }
