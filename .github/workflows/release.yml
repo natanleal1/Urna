@@ -1,0 +1,39 @@
+name: Release
+
+# Gera uma release no GitHub sempre que uma tag de versão for enviada (ex.: v1.0.0)
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Gerar o jar executável
+        run: |
+          chmod +x gradlew
+          ./gradlew shadowJar -Pversao="${GITHUB_REF_NAME#v}" --no-daemon -Dorg.gradle.logging.level=lifecycle
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            build/libs/*-all.jar \
+            .env.example \
+            --title "Urna $GITHUB_REF_NAME" \
+            --generate-notes

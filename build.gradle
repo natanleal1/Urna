@@ -4,7 +4,8 @@ plugins {
 }
 
 group = 'com.urnaeletronica'
-version = '1.0.0'
+// A release do GitHub passa a versão da tag (./gradlew shadowJar -Pversao=1.2.3)
+version = findProperty('versao') ?: '1.0.0'
 
 java {
     toolchain {
@@ -35,6 +36,11 @@ run {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// Une os arquivos META-INF/services das bibliotecas. Sem isso o gRPC do Firestore não funciona no jar
+shadowJar {
+    mergeServiceFiles()
 }
 
 // A chave do Firebase é lida pelo caminho do .env e nunca deve ser empacotada no .jar
