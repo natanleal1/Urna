@@ -48,8 +48,8 @@ public class Candidato {
             );
         }
 
-        //Vereador tem 5 dígitos e prefeito tem 2
-        if (String.valueOf(numero).length() != cargo.getDigitos()) {
+        //Vereador tem 3 dígitos e prefeito tem 2 (o número 007 é guardado como 7)
+        if (!cargo.aceitaNumero(numero)) {
             throw new IllegalArgumentException(
                 "O número de " + cargo + " deve ter " + cargo.getDigitos() + " dígitos."
             );

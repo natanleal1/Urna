@@ -45,8 +45,9 @@ public class Voto implements Persistivel, Validavel {
             );
         }
 
-        //O número digitado precisa estar completo (5 dígitos para vereador e 2 para prefeito)
-        if (String.valueOf(numero).length() != cargo.getDigitos()) {
+        //O número precisa caber no cargo (3 dígitos para vereador e 2 para prefeito).
+        //O texto digitado com todos os dígitos é conferido no VotacaoService.
+        if (!cargo.aceitaNumero(numero)) {
             throw new IllegalArgumentException(
                 "O número de " + cargo + " deve ter " + cargo.getDigitos() + " dígitos."
             );
