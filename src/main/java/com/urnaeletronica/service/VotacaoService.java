@@ -5,19 +5,20 @@ import com.urnaeletronica.model.Cargo;
 import com.urnaeletronica.model.Eleitor;
 import com.urnaeletronica.model.SessaoEleitoral;
 import com.urnaeletronica.model.Voto;
+import com.urnaeletronica.repository.RepositorioVotos;
 
 import java.util.Optional;
 
-//Responsabilidade: conduzir a votação de um eleitor, do título até gravar os votos (sem Swing).
+//Responsabilidade: conduzir a votação de um eleitor, do título até guardar os votos (sem Swing).
 
 public class VotacaoService {
 
     private final SessaoEleitoral sessao;
-    private final FirebaseService firebase;
+    private final RepositorioVotos repositorio;//Firebase (online) ou memória (local)
 
-    public VotacaoService(SessaoEleitoral sessao, FirebaseService firebase) {
+    public VotacaoService(SessaoEleitoral sessao, RepositorioVotos repositorio) {
         this.sessao = sessao;
-        this.firebase = firebase;
+        this.repositorio = repositorio;
     }
 
     //Valida o título e libera o eleitor para votar
@@ -28,7 +29,7 @@ public class VotacaoService {
 
         Eleitor eleitor = new Eleitor(titulo);//valida o formato
 
-        if (sessao.jaVotou(titulo) || firebase.jaVotou(titulo)) {
+        if (sessao.jaVotou(titulo) || repositorio.jaVotou(titulo)) {
             throw new IllegalStateException("Este título já votou.");
         }
 
@@ -60,10 +61,10 @@ public class VotacaoService {
         return sessao.buscarCandidato(cargo, numero);
     }
 
-    /*Grava no banco primeiro: se falhar, nada fica registrado e o eleitor pode tentar de novo.
+    /*Guarda no repositório primeiro: se falhar, nada fica registrado e o eleitor pode tentar de novo.
     Depois registra na sessão.*/
     public void finalizarVotacao(Eleitor eleitor, Voto vereador, Voto prefeito) {
-        firebase.salvarVotos(vereador, prefeito, eleitor.getTituloEleitoral());
+        repositorio.salvarVotos(vereador, prefeito, eleitor.getTituloEleitoral());
         sessao.registrarVotos(eleitor, vereador, prefeito);
     }
 }

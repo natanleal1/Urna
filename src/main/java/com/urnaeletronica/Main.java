@@ -6,6 +6,8 @@ import com.urnaeletronica.model.Eleitor;
 import com.urnaeletronica.model.SessaoEleitoral;
 import com.urnaeletronica.model.TipoVoto;
 import com.urnaeletronica.model.Voto;
+import com.urnaeletronica.repository.RepositorioLocal;
+import com.urnaeletronica.repository.RepositorioVotos;
 import com.urnaeletronica.service.ApuracaoService;
 import com.urnaeletronica.service.FirebaseService;
 import com.urnaeletronica.service.VotacaoService;
@@ -21,6 +23,8 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final String SEPARADOR = "======";
+
     public static void main(String[] args) {
         //Candidatos ficticios de teste
         List<Candidato> candidatos = List.of(
@@ -34,14 +38,17 @@ public class Main {
         SessaoEleitoral sessao = new SessaoEleitoral(candidatos);
         sessao.abrir();
 
-        FirebaseService firebase = new FirebaseService();
-        VotacaoService votacao = new VotacaoService(sessao, firebase);
         Scanner in = new Scanner(System.in);
-
+        System.out.println(SEPARADOR);
         System.out.println("URNA ELETRONICA (CLI)");
+        System.out.println(SEPARADOR);
+
+        RepositorioVotos repositorio = escolherModo(in);
+        VotacaoService votacao = new VotacaoService(sessao, repositorio);
 
         while (true) {
-            System.out.print("\nTitulo (12 digitos) ou fim: ");
+            System.out.println("\n" + SEPARADOR);
+            System.out.print("Titulo (12 digitos) ou fim: ");
             if (!in.hasNextLine()) break;
             String titulo = in.nextLine().trim();
             if (titulo.equalsIgnoreCase("fim")) break;
@@ -58,7 +65,37 @@ public class Main {
         }
 
         sessao.encerrar();
-        mostrarResultados(candidatos, sessao, firebase);
+        mostrarResultados(candidatos, sessao, repositorio);
+    }
+
+    //Pergunta onde gravar os votos: online (Firebase) ou local (lista na memoria)
+    private static RepositorioVotos escolherModo(Scanner in) {
+        while (true) {
+            System.out.println("\n1 - Online (grava no Firebase)");
+            System.out.println("2 - Local (grava na memoria, some ao fechar)");
+            System.out.print("Modo: ");
+
+            //Sem entrada (fim do teclado) cai no modo local, que nao depende de nada
+            String opcao = in.hasNextLine() ? in.nextLine().trim() : "2";
+
+            if (opcao.equals("2")) {
+                System.out.println("Modo local.");
+                return new RepositorioLocal();
+            }
+
+            if (opcao.equals("1")) {
+                try {
+                    FirebaseService firebase = new FirebaseService();
+                    firebase.jaVotou("000000000000");//leitura de teste: falha aqui se o Firestore nao responder
+                    System.out.println("Modo online. Conectado ao Firebase.");
+                    return firebase;
+                } catch (RuntimeException e) {
+                    System.out.println("Erro: " + semAcento(e.getMessage()));
+                }
+            } else {
+                System.out.println("Opcao invalida.");
+            }
+        }
     }
 
     //Pede o voto de um cargo ate o eleitor confirmar
@@ -88,12 +125,14 @@ public class Main {
         return semAcento(c.getNome()) + " (" + semAcento(c.getPartido()) + ")";
     }
 
-    //Le os votos do banco e mostra o resultado de cada cargo
-    private static void mostrarResultados(List<Candidato> candidatos, SessaoEleitoral sessao, FirebaseService firebase) {
+    //Le os votos do repositorio escolhido e mostra o resultado de cada cargo
+    private static void mostrarResultados(List<Candidato> candidatos, SessaoEleitoral sessao, RepositorioVotos repositorio) {
         ApuracaoService apuracao = new ApuracaoService();
-        List<Voto> votos = firebase.lerVotos(candidatos);
+        List<Voto> votos = repositorio.lerVotos(candidatos);
 
-        System.out.println("\nRESULTADOS");
+        System.out.println("\n" + SEPARADOR);
+        System.out.println("RESULTADOS");
+        System.out.println(SEPARADOR);
 
         for (Cargo cargo : Cargo.values()) {
             Map<Integer, Long> porCandidato = apuracao.apurarPorCandidato(votos, cargo);

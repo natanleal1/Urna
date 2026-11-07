@@ -8,6 +8,7 @@ import com.urnaeletronica.model.Candidato;
 import com.urnaeletronica.model.Cargo;
 import com.urnaeletronica.model.Voto;
 import com.urnaeletronica.repository.FirebaseConfig;
+import com.urnaeletronica.repository.RepositorioVotos;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -19,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
-//Responsabilidade: gravar e ler votos no Firestore.
+//Responsabilidade: gravar e ler votos no Firestore (modo online). Implementa RepositorioVotos.
 
 /*Sigilo: votos e títulos ficam em coleções separadas e nenhum campo liga um ao outro.
 O voto é salvo sem título e sem campo de horário. O título é salvo como hash (SHA-256).
@@ -29,7 +30,7 @@ Como tudo é gravado no mesmo lote, os documentos de um mesmo eleitor têm a mes
 permitiria ligar o título aos seus votos. Para esta simulação educativa é aceitável; para
 eliminar isso, o título teria de ser gravado em outra operação (perdendo o "tudo ou nada").*/
 
-public class FirebaseService {
+public class FirebaseService implements RepositorioVotos {
 
     private static final String VOTOS = "votos";
     private static final String TITULOS = "titulosQueVotaram";
@@ -37,11 +38,13 @@ public class FirebaseService {
     private final Firestore firestore = FirebaseConfig.getInstance().getFirestore();
 
     //Verifica se o título já votou (consulta o banco, então vale entre execuções)
+    @Override
     public boolean jaVotou(String titulo) {
         return aguardar(firestore.collection(TITULOS).document(hash(titulo)).get()).exists();
     }
 
     //Grava os dois votos e a marcação do título em um único lote (tudo ou nada)
+    @Override
     public void salvarVotos(Voto vereador, Voto prefeito, String titulo) {
         WriteBatch lote = firestore.batch();
 
@@ -58,6 +61,7 @@ public class FirebaseService {
     }
 
     //Lê todos os votos gravados (usado na apuração)
+    @Override
     public List<Voto> lerVotos(List<Candidato> candidatos) {
         List<Voto> votos = new ArrayList<>();
 
