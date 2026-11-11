@@ -39,8 +39,9 @@ public class LinhaResultado extends JPanel {
             etiqueta.setOpaque(true);
             etiqueta.setBackground(Tema.TITULO);
             etiqueta.setBorder(BorderFactory.createEmptyBorder(3, 8, 3, 8));
-            Dimension tamanho = etiqueta.getPreferredSize();
-            Tema.colocar(this, etiqueta, 538 - tamanho.width, 14, tamanho.width, 24);
+            //Folga extra: o texto desenhado na tela pode ser um pouco mais largo que o medido (senão vira "...")
+            int largura = etiqueta.getPreferredSize().width + 8;
+            Tema.colocar(this, etiqueta, 538 - largura, 14, largura, 24);
         }
     }
 

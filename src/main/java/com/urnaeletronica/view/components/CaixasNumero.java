@@ -1,11 +1,12 @@
 package com.urnaeletronica.view.components;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,15 +29,27 @@ public class CaixasNumero extends JPanel {
     public void setQuantidade(int quantidade) {
         removeAll();
         caixas.clear();
-        setLayout(new GridLayout(1, quantidade, 12, 0));
+        setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         setPreferredSize(new Dimension(quantidade * 80 + (quantidade - 1) * 12, 96));
 
         for (int i = 0; i < quantidade; i++) {
             JLabel caixa = Tema.rotulo("", Tema.negrito(56), Tema.TEXTO, JLabel.CENTER);
             caixa.setOpaque(true);
+            //Tamanho fixo: as caixas não esticam, mesmo que a tela dê mais espaço ao componente
+            Dimension tamanho = new Dimension(80, 96);
+            caixa.setPreferredSize(tamanho);
+            caixa.setMinimumSize(tamanho);
+            caixa.setMaximumSize(tamanho);
+
+            if (i > 0) {
+                add(Box.createHorizontalStrut(12));
+            }
+
             caixas.add(caixa);
             add(caixa);
         }
+
+        add(Box.createHorizontalGlue());
 
         digitos = "";
         erro = false;

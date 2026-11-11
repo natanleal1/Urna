@@ -28,10 +28,17 @@ public class Contagem extends JPanel {
         numero.setOpaque(true);
         numero.setBackground(Tema.PAINEL);
         numero.setBorder(BorderFactory.createLineBorder(Tema.TITULO, 3));
-        Tema.colocar(this, numero, 240, 0, 160, 160);
-        Tema.colocar(this, barra, 0, 191, 640, 28);
+        add(numero);
+        add(barra);
 
         mostrar(segundos, 1.0);
+    }
+
+    //O número e a barra ficam centralizados, qualquer que seja a largura dada ao componente
+    @Override
+    public void doLayout() {
+        numero.setBounds((getWidth() - 160) / 2, 0, 160, 160);
+        barra.setBounds((getWidth() - 640) / 2, 191, 640, 28);
     }
 
     //Começa a contar e chama aoTerminar quando chegar a zero
