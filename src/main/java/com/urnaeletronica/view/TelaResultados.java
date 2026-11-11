@@ -19,6 +19,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Classe TelaResultados
+ *
+ * Atributos tabelaVereador, tabelaPrefeito, apuracaoService
+ *
+ * Objetivo: Última tela do programa. Só aparece ao final de tudo, depois que a votação é
+ * encerrada pelo acesso discreto da TelaBoasVindas. Mostra, para VEREADOR e para PREFEITO, os
+ * votos de cada candidato, os brancos, os nulos e o total (dados do ApuracaoService).
+ */
 public class TelaResultados extends JPanel {
 
     private final SessaoEleitoral sessao;
@@ -100,14 +109,4 @@ public class TelaResultados extends JPanel {
             (int) total
         );
     }
-/**
- * Classe TelaResultados
- *
- * Atributos tabelaVereador, tabelaPrefeito, apuracaoService
- *
- * Objetivo: Última tela do programa. Só aparece ao final de tudo, depois que a votação é
- * encerrada pelo acesso discreto da TelaBoasVindas. Mostra, para VEREADOR e para PREFEITO, os
- * votos de cada candidato, os brancos, os nulos e o total (dados do ApuracaoService).
- */
-public class TelaResultados {
 }
