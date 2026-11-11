@@ -9,6 +9,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 //Responsabilidade: janela única do programa. Hoje mostra a TelaBoasVindas; as demais telas entram aqui.
+import javax.swing.SwingUtilities;
 
 public class JanelaPrincipal extends JFrame implements TelaBoasVindas.Ouvinte {
 
@@ -30,14 +31,10 @@ public class JanelaPrincipal extends JFrame implements TelaBoasVindas.Ouvinte {
 
     @Override
     public void aoIniciarVotacao(Eleitor eleitor, VotacaoService votacao) {
-        //A TelaVotacao ainda não existe: por enquanto só confirma que o título foi aceito
-        JOptionPane.showMessageDialog(this, "Título aceito. A tela de votação ainda será criada.");
-        telaBoasVindas.atualizar();
+                telaBoasVindas.atualizar();
     }
 
     @Override
     public void aoEncerrarVotacao() {
-        //A TelaResultados ainda não existe
-        JOptionPane.showMessageDialog(this, "Votação encerrada. A tela de resultados ainda será criada.");
     }
 }
