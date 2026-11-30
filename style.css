@@ -1,0 +1,599 @@
+
+/* Configurações gerais */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #252525;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* Modo escuro */
+
+body.dark {
+    background-color: #181818;
+    color: #eeeeee;
+}
+
+body.dark header,
+body.dark .vereador,
+body.dark .etapa,
+body.dark .integrante,
+body.dark .tecnologia {
+    background-color: #242424;
+}
+
+body.dark .fundo-cinza {
+    background-color: #202020;
+}
+
+body.dark .projeto-texto p,
+body.dark .titulo-secao > p:not(.subtitulo),
+body.dark .etapa p,
+body.dark .integrante p,
+body.dark .tecnologia p,
+body.dark .observacao,
+body.dark .vereador-info p {
+    color: #c4c4c4;
+}
+
+body.dark .aviso {
+    background-color: #292929;
+}
+
+body.dark .nav-links a {
+    color: #eeeeee;
+}
+
+body.dark .theme-button,
+body.dark .menu-button {
+    color: white;
+    border-color: #555;
+}
+
+/* Navegação */
+
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 17px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #b32638;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: #444444;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #b32638;
+}
+
+.theme-button,
+.menu-button {
+    border: 1px solid #dddddd;
+    background: transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 19px;
+    color: #333333;
+}
+
+.menu-button {
+    display: none;
+}
+
+/* Apresentação */
+
+.inicio {
+    min-height: 520px;
+    background-color: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px max(calc((100% - 1100px) / 2), 7%);
+    gap: 50px;
+}
+
+body.dark .inicio {
+    background-color: #202020;
+}
+
+.inicio-conteudo {
+    max-width: 570px;
+}
+
+.subtitulo {
+    color: #b32638;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    margin-bottom: 14px;
+}
+
+.inicio h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.inicio-conteudo > p:not(.subtitulo) {
+    color: #666666;
+    font-size: 16px;
+    max-width: 520px;
+}
+
+body.dark .inicio-conteudo > p:not(.subtitulo) {
+    color: #c4c4c4;
+}
+
+.botao {
+    display: inline-block;
+    background-color: #b32638;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    margin-top: 25px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.botao:hover {
+    background-color: #8f1d2c;
+}
+
+/* Ilustração da urna */
+
+.inicio-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 260px;
+}
+
+.urna {
+    background-color: #dce0e5;
+    width: 220px;
+    padding: 17px;
+    border-radius: 12px;
+    box-shadow: 0 12px 25px #0002;
+    color: #222222;
+}
+
+.urna-cabecalho {
+    font-size: 9px;
+    font-weight: bold;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.urna-tela {
+    background-color: #eaf0eb;
+    border: 7px solid #aeb5be;
+    padding: 22px 10px;
+    text-align: center;
+    margin: 15px 0;
+    color: #28382d;
+}
+
+.urna-tela p {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.urna-tela h2 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-top: 7px;
+}
+
+.teclado {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    width: 125px;
+    margin: auto;
+}
+
+.teclado span {
+    height: 23px;
+    background-color: #353b45;
+    border-radius: 4px;
+}
+
+.urna-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.urna-botoes span {
+    height: 10px;
+    width: 45px;
+    background-color: #aeb5be;
+    border-radius: 3px;
+}
+
+/* Seções */
+
+.secao {
+    max-width: 1100px;
+    margin: auto;
+    padding: 85px 25px;
+}
+
+.titulo-secao {
+    margin-bottom: 35px;
+}
+
+.titulo-secao h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.titulo-secao > p:not(.subtitulo) {
+    color: #777777;
+    font-size: 14px;
+}
+
+.fundo-cinza {
+    background-color: #f7f7f7;
+    max-width: none;
+    padding-left: max(calc((100% - 1050px) / 2), 7%);
+    padding-right: max(calc((100% - 1050px) / 2), 7%);
+}
+
+/* Sobre o projeto */
+
+.projeto-conteudo {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 50px;
+}
+
+.projeto-destaque {
+    border-left: 4px solid #b32638;
+    padding: 15px 22px;
+    align-self: start;
+}
+
+.projeto-destaque h3 {
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.projeto-texto p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Etapas da votação */
+
+.etapas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.etapa {
+    background-color: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 7px;
+    padding: 22px;
+}
+
+.etapa > span {
+    display: inline-block;
+    color: #b32638;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.etapa h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.etapa p {
+    font-size: 13px;
+    color: #777777;
+}
+
+/* Vereadores */
+
+.vereadores {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.vereador {
+    background-color: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.vereador img {
+    width: 100%;
+    height: 230px;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.vereador-info {
+    padding: 15px;
+}
+
+.vereador-info h3 {
+    font-size: 17px;
+}
+
+.vereador-info p {
+    color: #777777;
+    font-size: 12px;
+}
+
+.observacao {
+    color: #777777;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* Equipe */
+
+.equipe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.integrante {
+    background-color: #ffffff;
+    border: 1px solid #e9e9e9;
+    border-radius: 7px;
+    padding: 22px;
+}
+
+.integrante h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.integrante span {
+    color: #b32638;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.integrante p {
+    color: #777777;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Tecnologias */
+
+.tecnologias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.tecnologia {
+    border: 1px solid #e9e9e9;
+    padding: 22px;
+    border-radius: 7px;
+}
+
+.tecnologia h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.tecnologia p {
+    color: #777777;
+    font-size: 13px;
+}
+
+.aviso {
+    background-color: #f7f7f7;
+    border-left: 4px solid #b32638;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 4px;
+}
+
+.aviso h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.aviso p {
+    font-size: 13px;
+    color: #777777;
+}
+
+/* Rodapé */
+
+footer {
+    background-color: #242424;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.rodape h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.rodape p {
+    color: #cccccc;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+
+    .inicio {
+        padding: 65px 6%;
+    }
+
+    .inicio h1 {
+        font-size: 35px;
+    }
+
+    .vereadores {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .vereador img {
+        height: 220px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .menu-button {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background-color: white;
+        border-bottom: 1px solid #eeeeee;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.dark .nav-links {
+        background-color: #242424;
+        border-color: #444444;
+    }
+
+    .nav-links.ativo {
+        display: flex;
+    }
+
+    .inicio {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 65px 7%;
+    }
+
+    .inicio h1 {
+        font-size: 34px;
+    }
+
+    .inicio-imagem {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .secao {
+        padding: 65px 7%;
+    }
+
+    .projeto-conteudo {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .etapas,
+    .equipe,
+    .tecnologias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vereadores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vereador img {
+        height: 190px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .etapas,
+    .equipe,
+    .tecnologias {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio h1 {
+        font-size: 29px;
+    }
+}
