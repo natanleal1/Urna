@@ -142,7 +142,7 @@ Urna/
     │   │   │   └── components/  Peças reaproveitáveis das telas (veja docs/COMPONENTES.md)
     │   │   └── service/    Regras de negócio e integração Firebase
     │   └── resources/      firebase-config.json (local, não versionado)
-    └── test/java/com/urnaeletronica/   Testes JUnit 5
+    └── test/java/com/urnaeletronica/   Testes
 ```
 
 ## Problemas comuns
@@ -157,7 +157,7 @@ O JDK em uso não é o 21. Confira com `java -version` e com `echo $JAVA_HOME` (
 Rode `chmod +x gradlew`.
 
 **Testes não são encontrados (`NO-SOURCE` ou 0 testes)**
-Os testes devem ficar em `src/test/java/com/urnaeletronica/` e usar JUnit 5 (`org.junit.jupiter`).
+Os testes devem ficar em `src/test/java/com/urnaeletronica/`.
 
 **Erro de credenciais do Firebase**
 Confirme que o `.env` existe na raiz, que o arquivo apontado em `FIREBASE_CREDENTIALS_PATH` existe, é a chave de conta de serviço (não a configuração web) e pertence ao projeto de `FIREBASE_PROJECT_ID`.

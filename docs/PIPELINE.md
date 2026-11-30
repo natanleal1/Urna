@@ -49,7 +49,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [x] Projeto Gradle (`build.gradle`, `settings.gradle` e wrapper `gradlew`) com Java 21 (LTS) e JUnit 5 configurados
+- [x] Projeto Gradle (`build.gradle`, `settings.gradle` e wrapper `gradlew`) com Java 21 (LTS) configurado
 - [x] Estrutura de pacotes `com.urnaeletronica` (`model`, `view`, `service`) e `Main.java`
 - [ ] Projeto criado no Firebase Console com Firestore ativado
 - [ ] Convenção de branches e commits combinada com a equipe
@@ -72,7 +72,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 - [x] `Voto` (cargo, tipo, número) implementando as duas interfaces
 - [x] `SessaoEleitoral` (`abrir`, `encerrar`, `jaVotou`, `registrarVotos` com vereador e prefeito juntos)
 - [ ] Padrões de projeto aplicados e documentados
-- [ ] Testes JUnit do model (ver etapa 6)
+- [ ] Testes do model (ver etapa 6)
 
 **Pronto quando:** as classes compilam, batem com o diagrama de classes do README e o `Voto` não guarda nenhum dado do eleitor (sigilo).
 
@@ -107,7 +107,7 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 - [x] Tratamento de erro (sessão encerrada, título inválido ou repetido, falha de rede)
 - [x] Escolha entre modo online (Firebase) e offline (lista na memória) por meio de `RepositorioVotos`
 - [x] Roteiro de como a urna funcionava no terminal, comentado no `Main`, indicando qual tela e qual service cuida de cada passo
-- [ ] Testes JUnit dos services (etapa 6)
+- [ ] Testes dos services (etapa 6)
 
 **Pronto quando:** o fluxo `título → vereador → prefeito → finaliza` funciona sem interface gráfica.
 
@@ -148,8 +148,8 @@ Legenda de status: ⬜ não iniciado · 🟦 em andamento · ✅ concluído · �
 **Responsável:** _a definir_ · **Prazo:** _a definir_
 
 **Entregáveis**
-- [ ] Testes JUnit do `model` (validação de voto, abrir/encerrar sessão, número com dígitos errados, voto em branco, título repetido, votação atômica de vereador e prefeito)
-- [ ] Testes JUnit dos services (classificação e apuração por cargo)
+- [ ] Testes do `model` (validação de voto, abrir/encerrar sessão, número com dígitos errados, voto em branco, título repetido, votação atômica de vereador e prefeito)
+- [ ] Testes dos services (classificação e apuração por cargo)
 - [ ] Validação manual do fluxo completo, com roteiro de teste
 - [ ] Verificação do sigilo: nenhum voto referencia a identidade do eleitor
 - [ ] Lista de bugs encontrados e corrigidos

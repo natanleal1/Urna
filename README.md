@@ -3,17 +3,17 @@
 Projeto de extensão da matéria de POO — simulação educativa de urna eletrônica (modelo TSE), em **Java Swing + Firebase**.
 
 ## Stack
-Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle · JUnit 5
+Java 21 (LTS) · Swing · Firebase (Firestore) · Gradle
 
 ## Equipe
 
 | Papel | Responsabilidade |
 |---|---|
-| Davi - Desenvolvedor (Frontend/Swing) | Telas: BoasVindas, Votacao, Conscientizacao, Resultados |
+| Davi - Desenvolvedor Integrador de Componentes | Integração dos componentes nas telas: Votacao, Conscientizacao, Resultados |
 | Edson - Desenvolvedor (Model/Regras) | Classes de `model`, `VotacaoService`, `ApuracaoService`, padrões de projeto. Contato com as escolas e slides de apresentação |
 | Guilherme Bastos - Desenvolvedor Web | Documentação do sistema em HTML5 |
-| Natan - Tech Lead & Suporte técnico | Direção técnica, suporte à equipe, cronograma, aplicação real do projeto de extensão, relatório de impacto social |
-| Mateus - QA & Análise de Requisitos | Levantamento e análise de requisitos, testes JUnit, validação do fluxo completo. Contato com as escolas e slides de apresentação |
+| Natan - Tech Lead & Desenvolvedor | Direção técnica, desenvolvimento do sistema (estrutura do projeto, services, integração com o Firebase, tela inicial, navegação e componentes visuais), suporte à equipe, cronograma, aplicação real do projeto de extensão, relatório de impacto social |
+| Mateus - Análise de Requisitos | Levantamento e análise de requisitos |
 
 ## Documentação
 
