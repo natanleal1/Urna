@@ -1,11 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urna - UNIJORGE 2026.2</title>
+    <title>Urna Eletrônica de Conscientização</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    
+
+    <!-- Menu de navegação -->
+    <header>
+        <nav class="navbar">
+            <a href="#inicio" class="logo">Urna Cidadã</a>
+
+            <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#projeto">O projeto</a>
+                <a href="#funcionamento">Funcionamento</a>
+                <a href="#vereadores">Vereadores</a>
+                <a href="#equipe">Equipe</a>
+                <a href="#tecnologias">Tecnologias</a>
+            </div>
+
+            <button class="theme-button" id="themeButton" aria-label="Ativar modo escuro">
+                ☾
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Apresentação -->
+        <section class="inicio" id="inicio">
+            <div class="inicio-conteudo">
+                <p class="subtitulo">PROJETO DE EXTENSÃO | CIÊNCIA DA COMPUTAÇÃO</p>
+
+                <h1>Urna Eletrônica de Conscientização</h1>
+
+                <p>
+                    Uma simulação de urna eletrônica desenvolvida como projeto
+                    de extensão da disciplina de Programação Orientada a Objetos.
+                    A proposta é aproximar a tecnologia da educação e da cidadania.
+                </p>
+
+                <a href="#projeto" class="botao">Conheça o projeto</a>
+            </div>
+
+            <div class="inicio-imagem">
+                <div class="urna">
+                    <div class="urna-cabecalho">
+                        JUSTIÇA ELEITORAL
+                    </div>
+
+                    <div class="urna-tela">
+                        <p>SEU VOTO</p>
+                        <h2>FAZ A DIFERENÇA</h2>
+                    </div>
+
+                    <div class="teclado">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <div class="urna-botoes">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre o projeto -->
+        <section class="secao" id="projeto">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">SOBRE O PROJETO</p>
+                <h2>O que estamos desenvolvendo?</h2>
+            </div>
+
+            <div class="projeto-conteudo">
+                <div class="projeto-destaque">
+                    <h3>Um projeto que une programação e conscientização.</h3>
+                </div>
+
+                <div class="projeto-texto">
+                    <p>
+                        A Urna Eletrônica de Conscientização é um projeto de extensão
+                        desenvolvido por estudantes de Ciência da Computação, na
+                        disciplina de Programação Orientada a Objetos (POO).
+                    </p>
+
+                    <p>
+                        A ideia é construir uma urna eletrônica educativa, inspirada
+                        no modelo utilizado nas eleições brasileiras, para demonstrar
+                        como funciona uma votação.
+                    </p>
+
+                    <p>
+                        Além do desenvolvimento do sistema, o projeto busca levar
+                        informação à comunidade, abordando temas como cidadania,
+                        participação democrática, desinformação, fake news e conteúdos
+                        produzidos por inteligência artificial.
+                    </p>
+
+                    <p>
+                        A proposta é utilizar a tecnologia como ferramenta de
+                        aprendizado, proporcionando uma experiência prática e
+                        acessível aos participantes.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Funcionamento -->
+        <section class="secao fundo-cinza" id="funcionamento">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">ETAPAS DO SISTEMA</p>
+                <h2>Como funciona a votação?</h2>
+                <p>
+                    O sistema segue algumas etapas para reproduzir uma votação
+                    de maneira simples.
+                </p>
+            </div>
+
+            <div class="etapas">
+
+                <div class="etapa">
+                    <span>01</span>
+                    <h3>Identificação</h3>
+                    <p>
+                        O eleitor informa um título eleitoral fictício para
+                        acessar a votação.
+                    </p>
+                </div>
+
+                <div class="etapa">
+                    <span>02</span>
+                    <h3>Voto para vereador</h3>
+                    <p>
+                        O eleitor escolhe seu candidato a vereador,
+                        utilizando um número de três dígitos.
+                    </p>
+                </div>
+
+                <div class="etapa">
+                    <span>03</span>
+                    <h3>Voto para prefeito</h3>
+                    <p>
+                        Em seguida, escolhe seu candidato a prefeito,
+                        utilizando um número de dois dígitos.
+                    </p>
+                </div>
+
+                <div class="etapa">
+                    <span>04</span>
+                    <h3>Finalização</h3>
+                    <p>
+                        A urna confirma o encerramento do voto e agradece
+                        a participação do eleitor.
+                    </p>
+                </div>
+
+                <div class="etapa">
+                    <span>05</span>
+                    <h3>Apuração</h3>
+                    <p>
+                        Após o encerramento da votação, o sistema apresenta
+                        os resultados.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Vereadores -->
+        <section class="secao" id="vereadores">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">SIMULAÇÃO ELEITORAL</p>
+                <h2>Candidatos a vereador</h2>
+                <p>
+                    Conheça os participantes da simulação eleitoral do projeto.
+                </p>
+            </div>
+
+            <div class="vereadores">
+
+                <div class="vereador">
+                    <img src="vereadores/bastosvereador.jpeg" alt="Bastos">
+                    <div class="vereador-info">
+                        <h3>Bastos</h3>
+                        <p>Candidato a vereador</p>
+                    </div>
+                </div>
+
+                <div class="vereador">
+                    <img src="vereadores/davivereador.jpeg" alt="Davi">
+                    <div class="vereador-info">
+                        <h3>Davi</h3>
+                        <p>Candidato a vereador</p>
+                    </div>
+                </div>
+
+                <div class="vereador">
+                    <img src="vereadores/edssonvereador.jpeg" alt="Edson">
+                    <div class="vereador-info">
+                        <h3>Edson</h3>
+                        <p>Candidato a vereador</p>
+                    </div>
+                </div>
+
+                <div class="vereador">
+                    <img src="vereadores/fiuzavereador.jpeg" alt="Fiúza">
+                    <div class="vereador-info">
+                        <h3>Fiúza</h3>
+                        <p>Candidato a vereador</p>
+                    </div>
+                </div>
+
+                <div class="vereador">
+                    <img src="vereadores/natanvereador.jpeg" alt="Natan">
+                    <div class="vereador-info">
+                        <h3>Natan</h3>
+                        <p>Candidato a vereador</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="observacao">
+                Os candidatos apresentados fazem parte de uma simulação
+                acadêmica e não representam candidaturas reais.
+            </p>
+
+        </section>
+
+        <!-- Equipe -->
+        <section class="secao fundo-cinza" id="equipe">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">DESENVOLVIMENTO</p>
+                <h2>Conheça nossa equipe</h2>
+                <p>
+                    Cada integrante possui responsabilidades dentro do projeto.
+                </p>
+            </div>
+
+            <div class="equipe">
+
+                <div class="integrante">
+                    <h3>Davi Luis</h3>
+                    <span>Desenvolvedor Frontend / Swing</span>
+                    <p>
+                        Responsável pelo desenvolvimento das telas de boas-vindas,
+                        votação, conscientização e resultados.
+                    </p>
+                </div>
+
+                <div class="integrante">
+                    <h3>Edson Damasio</h3>
+                    <span>Desenvolvedor / Modelagem</span>
+                    <p>
+                        Responsável pelas classes do modelo, regras de negócio,
+                        serviços de votação e apuração.
+                    </p>
+                </div>
+
+                <div class="integrante">
+                    <h3>Guilherme Bastos</h3>
+                    <span>Desenvolvedor Web</span>
+                    <p>
+                        Responsável pela documentação do projeto,
+                        desenvolvida utilizando HTML, CSS e JavaScript.
+                    </p>
+                </div>
+
+                <div class="integrante">
+                    <h3>Mateus Fiúza</h3>
+                    <span>QA / Análise de Requisitos</span>
+                    <p>
+                        Responsável pelo levantamento de requisitos,
+                        testes com JUnit e validação do sistema.
+                    </p>
+                </div>
+
+                <div class="integrante">
+                    <h3>Natan Leal</h3>
+                    <span>Tech Lead / Suporte Técnico</span>
+                    <p>
+                        Responsável pela direção técnica, organização do
+                        cronograma, suporte à equipe e relatório de impacto social.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tecnologias -->
+        <section class="secao" id="tecnologias">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">PARTE TÉCNICA</p>
+                <h2>Tecnologias utilizadas</h2>
+                <p>
+                    Ferramentas utilizadas no desenvolvimento da aplicação.
+                </p>
+            </div>
+
+            <div class="tecnologias">
+
+                <div class="tecnologia">
+                    <h3>Java 21</h3>
+                    <p>Linguagem principal do sistema.</p>
+                </div>
+
+                <div class="tecnologia">
+                    <h3>Java Swing</h3>
+                    <p>Desenvolvimento das interfaces gráficas.</p>
+                </div>
+
+                <div class="tecnologia">
+                    <h3>Firebase</h3>
+                    <p>Armazenamento de dados com Firestore.</p>
+                </div>
+
+                <div class="tecnologia">
+                    <h3>Gradle</h3>
+                    <p>Gerenciamento e configuração do projeto.</p>
+                </div>
+
+                <div class="tecnologia">
+                    <h3>JUnit 5</h3>
+                    <p>Realização de testes automatizados.</p>
+                </div>
+
+                <div class="tecnologia">
+                    <h3>Arquitetura MVC</h3>
+                    <p>Organização das responsabilidades do sistema.</p>
+                </div>
+
+            </div>
+
+            <div class="aviso">
+                <h3>Sobre a segurança dos votos</h3>
+                <p>
+                    O título eleitoral utilizado na simulação serve apenas
+                    para identificar quem pode acessar a votação. A proposta
+                    é manter os dados de identificação separados dos votos,
+                    preservando o sigilo da escolha do eleitor.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="rodape">
+            <h3>Urna Eletrônica de Conscientização</h3>
+            <p>
+                Projeto de Extensão | Programação Orientada a Objetos
+            </p>
+            <p>Ciência da Computação - Unijorge</p>
+        </div>
+    </footer>
+
 </body>
 </html>
