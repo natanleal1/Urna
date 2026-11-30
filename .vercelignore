@@ -1,0 +1,6 @@
+# Na Vercel vai só o site: tudo na raiz fica de fora, menos o que está liberado abaixo.
+/*
+!/index.html
+!/style.css
+!/script.js
+!/assets

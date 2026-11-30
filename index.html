@@ -6,7 +6,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urna Eletrônica de Conscientização</title>
+    <title>Urna - Projeto de Extensão</title>
+    <link rel="icon" type="image/png" href="assets/favicon-unijorge.png">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -16,7 +17,7 @@
     <!-- Menu de navegação -->
     <header>
         <nav class="navbar">
-            <a href="#inicio" class="logo">Urna Cidadã</a>
+            <a href="#inicio" class="logo">Urna - Projeto de Extensão</a>
 
             <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">
                 ☰
@@ -25,7 +26,8 @@
             <div class="nav-links" id="navLinks">
                 <a href="#projeto">O projeto</a>
                 <a href="#funcionamento">Funcionamento</a>
-                <a href="#vereadores">Vereadores</a>
+                <a href="#candidatos">Candidatos</a>
+                <a href="#videos">Vídeos</a>
                 <a href="#equipe">Equipe</a>
                 <a href="#tecnologias">Tecnologias</a>
             </div>
@@ -34,6 +36,7 @@
                 ☾
             </button>
         </nav>
+        <div class="progresso" id="progresso" aria-hidden="true"></div>
     </header>
 
     <main>
@@ -54,29 +57,11 @@
                 <a href="#projeto" class="botao">Conheça o projeto</a>
             </div>
 
-            <div class="inicio-imagem">
-                <div class="urna">
-                    <div class="urna-cabecalho">
-                        JUSTIÇA ELEITORAL
-                    </div>
-
-                    <div class="urna-tela">
-                        <p>SEU VOTO</p>
-                        <h2>FAZ A DIFERENÇA</h2>
-                    </div>
-
-                    <div class="teclado">
-                        <span></span><span></span><span></span>
-                        <span></span><span></span><span></span>
-                        <span></span><span></span><span></span>
-                    </div>
-
-                    <div class="urna-botoes">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
+            <div class="inicio-video">
+                <video id="videoAbertura" controls muted loop playsinline preload="metadata" aria-label="Apresentação Urna Cidadã">
+                    <source src="assets/videos/urna-cidada-ps2.mp4" type="video/mp4">
+                    <a href="assets/videos/urna-cidada-ps2.mp4">Baixar o vídeo: Apresentação Urna Cidadã</a>
+                </video>
             </div>
         </section>
 
@@ -90,34 +75,47 @@
 
             <div class="projeto-conteudo">
                 <div class="projeto-destaque">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v9H4z"/><path d="M8 12V3h8v9"/><path d="m10 7 1.5 1.5L14.5 5.5"/><path d="M9 16h6"/></svg></div>
                     <h3>Um projeto que une programação e conscientização.</h3>
                 </div>
 
                 <div class="projeto-texto">
-                    <p>
+                    <div class="item-projeto">
+                        <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c3.5 3 8.5 3 12 0v-4.5"/><path d="M22 9v6"/></svg></div>
+                        <p>
                         A Urna Eletrônica de Conscientização é um projeto de extensão
                         desenvolvido por estudantes de Ciência da Computação, na
                         disciplina de Programação Orientada a Objetos (POO).
-                    </p>
+                        </p>
+                    </div>
 
-                    <p>
+                    <div class="item-projeto">
+                        <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v9H4z"/><path d="M8 12V3h8v9"/><path d="m10 7 1.5 1.5L14.5 5.5"/><path d="M9 16h6"/></svg></div>
+                        <p>
                         A ideia é construir uma urna eletrônica educativa, inspirada
                         no modelo utilizado nas eleições brasileiras, para demonstrar
                         como funciona uma votação.
-                    </p>
+                        </p>
+                    </div>
 
-                    <p>
+                    <div class="item-projeto">
+                        <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h4l9 5V5l-9 5z"/><path d="m7 14 1.5 6H11l-1-5"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></div>
+                        <p>
                         Além do desenvolvimento do sistema, o projeto busca levar
                         informação à comunidade, abordando temas como cidadania,
                         participação democrática, desinformação, fake news e conteúdos
                         produzidos por inteligência artificial.
-                    </p>
+                        </p>
+                    </div>
 
-                    <p>
+                    <div class="item-projeto">
+                        <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.3.9 2.1h5.2c0-.8.3-1.6.9-2.1A6 6 0 0 0 12 3z"/></svg></div>
+                        <p>
                         A proposta é utilizar a tecnologia como ferramenta de
                         aprendizado, proporcionando uma experiência prática e
                         acessível aos participantes.
-                    </p>
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -185,65 +183,159 @@
             </div>
         </section>
 
-        <!-- Vereadores -->
-        <section class="secao" id="vereadores">
+        <!-- Candidatos e propostas -->
+        <section class="secao" id="candidatos">
 
             <div class="titulo-secao">
                 <p class="subtitulo">SIMULAÇÃO ELEITORAL</p>
-                <h2>Candidatos a vereador</h2>
+                <h2>Nossos candidatos e propostas</h2>
                 <p>
                     Conheça os participantes da simulação eleitoral do projeto.
                 </p>
             </div>
 
-            <div class="vereadores">
+            <div class="filtro" role="group" aria-label="Filtrar candidatos por cargo">
+                <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-filtro="prefeito" aria-pressed="false">Prefeito</button>
+                <button type="button" data-filtro="vereador" aria-pressed="false">Vereador</button>
+            </div>
 
-                <div class="vereador">
-                    <img src="vereadores/bastosvereador.jpeg" alt="Bastos">
-                    <div class="vereador-info">
-                        <h3>Bastos</h3>
-                        <p>Candidato a vereador</p>
-                    </div>
+            <div class="cargo" data-cargo="prefeito">
+                <div class="cargo-topo">
+                    <h3>Prefeito</h3>
+                    <span>Número com 2 dígitos</span>
                 </div>
-
-                <div class="vereador">
-                    <img src="vereadores/davivereador.jpeg" alt="Davi">
-                    <div class="vereador-info">
-                        <h3>Davi</h3>
-                        <p>Candidato a vereador</p>
+                <div class="candidatos">
+                <article class="candidato">
+                    <img src="assets/fotos/natanpolitico.jpeg" alt="Foto de Natan Legal">
+                    <div class="candidato-info">
+                        <div class="candidato-topo">
+                            <div class="digitos" aria-label="Número 28"><span>2</span><span>8</span></div>
+                            <div>
+                                <h4>Natan Legal</h4>
+                                <p class="partido">Partido do Futebol</p>
+                            </div>
+                        </div>
+                        <p class="titulo-propostas">Propostas</p>
+                        <ul class="propostas">
+                            <li>Grama sintética em todas as praças e na calçada de casa.</li>
+                            <li>VAR para resolver briga de condomínio.</li>
+                            <li>Segunda-feira vira feriado se o time da cidade ganhar no domingo.</li>
+                        </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="vereador">
-                    <img src="vereadores/edssonvereador.jpeg" alt="Edson">
-                    <div class="vereador-info">
-                        <h3>Edson</h3>
-                        <p>Candidato a vereador</p>
+                <article class="candidato">
+                    <img src="assets/fotos/bastospolitico.jpeg" alt="Foto de Guilherme Pastos">
+                    <div class="candidato-info">
+                        <div class="candidato-topo">
+                            <div class="digitos" aria-label="Número 99"><span>9</span><span>9</span></div>
+                            <div>
+                                <h4>Guilherme Pastos</h4>
+                                <p class="partido">Partido do Futsal</p>
+                            </div>
+                        </div>
+                        <p class="titulo-propostas">Propostas</p>
+                        <ul class="propostas">
+                            <li>Todo buraco de rua vira quadra, com trave e tudo.</li>
+                            <li>Estacionamento de mercado vira racha aos domingos.</li>
+                            <li>Cartão amarelo para quem furar fila.</li>
+                        </ul>
                     </div>
+                </article>
                 </div>
+            </div>
 
-                <div class="vereador">
-                    <img src="vereadores/fiuzavereador.jpeg" alt="Fiúza">
-                    <div class="vereador-info">
-                        <h3>Fiúza</h3>
-                        <p>Candidato a vereador</p>
+            <div class="cargo" data-cargo="vereador">
+                <div class="cargo-topo">
+                    <h3>Vereador</h3>
+                    <span>Número com 3 dígitos</span>
+                </div>
+                <div class="candidatos">
+                <article class="candidato">
+                    <img src="assets/fotos/edssonpolitico-recorte.jpeg" alt="Foto de Edson Damião">
+                    <div class="candidato-info">
+                        <div class="candidato-topo">
+                            <div class="digitos" aria-label="Número 007"><span>0</span><span>0</span><span>7</span></div>
+                            <div>
+                                <h4>Edson Damião</h4>
+                                <p class="partido">Partido Esportivo</p>
+                            </div>
+                        </div>
+                        <p class="titulo-propostas">Propostas</p>
+                        <ul class="propostas">
+                            <li>Licença para chegar atrasado, mas só 7 minutos.</li>
+                            <li>Sessão da Câmara só com final de campeonato no telão.</li>
+                            <li>Água gelada grátis em toda quadra da cidade.</li>
+                        </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="vereador">
-                    <img src="vereadores/natanvereador.jpeg" alt="Natan">
-                    <div class="vereador-info">
-                        <h3>Natan</h3>
-                        <p>Candidato a vereador</p>
+                <article class="candidato">
+                    <img src="assets/fotos/fiuzapolitico.jpeg" alt="Foto de Mateus Fiu">
+                    <div class="candidato-info">
+                        <div class="candidato-topo">
+                            <div class="digitos" aria-label="Número 700"><span>7</span><span>0</span><span>0</span></div>
+                            <div>
+                                <h4>Mateus Fiu</h4>
+                                <p class="partido">Partido do Futebol</p>
+                            </div>
+                        </div>
+                        <p class="titulo-propostas">Propostas</p>
+                        <ul class="propostas">
+                            <li>Apito oficial para encerrar discurso longo na Câmara.</li>
+                            <li>Pizza depois de todo jogo de várzea, por conta da prefeitura.</li>
+                            <li>Prorrogação obrigatória em reunião de família.</li>
+                        </ul>
                     </div>
-                </div>
+                </article>
 
+                <article class="candidato">
+                    <img src="assets/fotos/davipolitico.jpeg" alt="Foto de Davi Luzi">
+                    <div class="candidato-info">
+                        <div class="candidato-topo">
+                            <div class="digitos" aria-label="Número 999"><span>9</span><span>9</span><span>9</span></div>
+                            <div>
+                                <h4>Davi Luzi</h4>
+                                <p class="partido">Partido do Futsal</p>
+                            </div>
+                        </div>
+                        <p class="titulo-propostas">Propostas</p>
+                        <ul class="propostas">
+                            <li>Luz em toda quadra, para jogar até a madrugada.</li>
+                            <li>Pastel no intervalo, com caldo de cana liberado.</li>
+                            <li>Gol de placa ganha uma placa de verdade na praça.</li>
+                        </ul>
+                    </div>
+                </article>
+                </div>
             </div>
 
             <p class="observacao">
                 Os candidatos apresentados fazem parte de uma simulação
                 acadêmica e não representam candidaturas reais.
             </p>
+
+        </section>
+
+        <!-- Vídeos -->
+        <section class="secao" id="videos">
+
+            <div class="titulo-secao">
+                <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg></div>
+                <p class="subtitulo">PROJETO EM VÍDEO</p>
+                <h2>Veja a urna funcionando</h2>
+            </div>
+
+            <div class="videos">
+                <figure>
+                    <video controls preload="metadata" playsinline aria-label="Demonstração da urna funcionando">
+                        <source src="assets/videos/urna.mp4" type="video/mp4">
+                        <a href="assets/videos/urna.mp4">Baixar o vídeo: Demonstração da urna funcionando</a>
+                    </video>
+                    <figcaption><svg class="icone icone-legenda" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/></svg> Demonstração da urna funcionando</figcaption>
+                </figure>
+            </div>
 
         </section>
 
@@ -261,15 +353,17 @@
             <div class="equipe">
 
                 <div class="integrante">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4a2 2 0 1 1 4 0h5v5a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/></svg></div>
                     <h3>Davi Luis</h3>
-                    <span>Desenvolvedor Frontend / Swing</span>
+                    <span>Desenvolvedor Integrador de Componentes</span>
                     <p>
-                        Responsável pelo desenvolvimento das telas de boas-vindas,
+                        Responsável pela integração dos componentes nas telas de
                         votação, conscientização e resultados.
                     </p>
                 </div>
 
                 <div class="integrante">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
                     <h3>Edson Damasio</h3>
                     <span>Desenvolvedor / Modelagem</span>
                     <p>
@@ -279,6 +373,7 @@
                 </div>
 
                 <div class="integrante">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m10 12-2.5 2.5L10 17"/><path d="m14 12 2.5 2.5L14 17"/></svg></div>
                     <h3>Guilherme Bastos</h3>
                     <span>Desenvolvedor Web</span>
                     <p>
@@ -288,20 +383,25 @@
                 </div>
 
                 <div class="integrante">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 11 1.5 1.5 2.5-3"/><path d="M14.5 11.5H16"/><path d="M8.5 17H16"/></svg></div>
                     <h3>Mateus Fiúza</h3>
-                    <span>QA / Análise de Requisitos</span>
+                    <span>Análise de Requisitos</span>
                     <p>
-                        Responsável pelo levantamento de requisitos,
-                        testes com JUnit e validação do sistema.
+                        Responsável pelo levantamento e pela análise
+                        de requisitos.
                     </p>
                 </div>
 
                 <div class="integrante">
+                    <div class="icone-selo"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg></div>
                     <h3>Natan Leal</h3>
-                    <span>Tech Lead / Suporte Técnico</span>
+                    <span>Tech Lead / Desenvolvedor</span>
                     <p>
-                        Responsável pela direção técnica, organização do
-                        cronograma, suporte à equipe e relatório de impacto social.
+                        Responsável pela direção técnica e pelo desenvolvimento do
+                        sistema, incluindo serviços, integração com o Firebase,
+                        tela inicial, navegação e componentes visuais. Também cuida
+                        do cronograma, do suporte à equipe e do relatório de
+                        impacto social.
                     </p>
                 </div>
 
@@ -323,31 +423,31 @@
             <div class="tecnologias">
 
                 <div class="tecnologia">
+                    <img class="tecnologia-logo" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/java/java-original.svg" alt="" width="64" height="64">
                     <h3>Java 21</h3>
                     <p>Linguagem principal do sistema.</p>
                 </div>
 
                 <div class="tecnologia">
+                    <img class="tecnologia-logo" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/java/java-original.svg" alt="" width="64" height="64">
                     <h3>Java Swing</h3>
                     <p>Desenvolvimento das interfaces gráficas.</p>
                 </div>
 
                 <div class="tecnologia">
+                    <img class="tecnologia-logo" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/firebase/firebase-original.svg" alt="" width="64" height="64">
                     <h3>Firebase</h3>
                     <p>Armazenamento de dados com Firestore.</p>
                 </div>
 
                 <div class="tecnologia">
+                    <img class="tecnologia-logo" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/gradle/gradle-original.svg" alt="" width="64" height="64">
                     <h3>Gradle</h3>
                     <p>Gerenciamento e configuração do projeto.</p>
                 </div>
 
                 <div class="tecnologia">
-                    <h3>JUnit 5</h3>
-                    <p>Realização de testes automatizados.</p>
-                </div>
-
-                <div class="tecnologia">
+                    <svg class="tecnologia-logo" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M32 18 16 46h32z" fill="none" stroke="#b32638" stroke-width="3"/><g fill="#b32638"><circle cx="32" cy="16" r="11"/><circle cx="15" cy="47" r="11"/><circle cx="49" cy="47" r="11"/></g><g fill="#fff" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle"><text x="32" y="20">M</text><text x="15" y="51">V</text><text x="49" y="51">C</text></g></svg>
                     <h3>Arquitetura MVC</h3>
                     <p>Organização das responsabilidades do sistema.</p>
                 </div>
